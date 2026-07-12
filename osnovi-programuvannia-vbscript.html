@@ -1,0 +1,1883 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Вступ до мови програмування VBScript на прикладах">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/uk-vbscript-janv-2002/osnovi-programuvannia-vbscript.html">
+      
+      
+        <link rel="prev" href="konteksti-vikonannia-vbscript.html">
+      
+      
+        <link rel="next" href="obrobka-pomilok.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. Основи програмування VBSCRIPT - Вступ до мови програмування VBScript на прикладах</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Вступ до мови програмування VBScript на прикладах";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-vbscript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-header__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Вступ до мови програмування VBScript на прикладах
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Основи програмування VBSCRIPT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в темний режим"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перейти в темний режим" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в світлий режим"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перейти в світлий режим" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-nav__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Вступ до мови програмування VBScript на прикладах
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ласкаво просимо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vstup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Вступ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="konteksti-vikonannia-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Контексти виконання VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Основи програмування VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="osnovi-programuvannia-vbscript.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Основи програмування VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Виведення інформації
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-e-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. E Написання команд у скрипті VBScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-msgbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Запис за допомогою функції msgBox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. , дані, які можна використовувати у VBScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. : підтипи типу variant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. C изначити точний тип даних, що містяться у варіанті
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. D кларація змінних, що використовуються скриптом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. Функції перетворення в « »
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9. : зчитування даних, введених з клавіатури
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-s-inputbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10. S Введення даних за допомогою функції inputbox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11. U використання структурованих об&#x27;єктів
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.12. Присвоєння значення змінній
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#313" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.13. Е оцінка виразів
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#314-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14. C контроль виконання програми
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.14. C контроль виконання програми">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3141-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.1. E виконання дій за певних умов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3142-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.2. E виконання дій повторно
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.3. Завершення виконання програми
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.15. : масиви даних у варіанті
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#316" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.16. Масиви змінних
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#317-split-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.17. функції split та join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#318" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.18. Масиви
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#319" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.19. Сортування масиву або словника
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#320" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.20. Аргументи програми
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#321-impots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.21. Перше застосування: IMPOTS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="obrobka-pomilok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Обробка помилок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funktsiyi-ta-protseduri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Функції та процедури
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tekstovi-faili.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Текстові файли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading1872332734444" name="refheading1872332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044785" name="toc535044785" class="odt-bookmark-anchor"></span></p>
+<h1 id="3-vbscript">3. <span style="color: #365f91">Основи програмування VBSCRIPT</span></h1>
+<p>Описавши можливі контексти виконання скрипту VBScript, ми переходимо до розгляду самої мови. У подальшому ми будемо виходити з таких умов:</p>
+<ol>
+  <li>контейнер скрипта — WSH
+  </li>
+  <li>скрипт розміщений у файлі з розширенням .vbs
+  </li>
+</ol>
+
+<p>Щоб представити якусь концепцію, ми зазвичай діємо таким чином:</p>
+<ul>
+  <li>за необхідності вводимо поняття
+  </li>
+  <li>наводимо ілюстративну програму з її результатами
+  </li>
+  <li>за необхідності коментуємо результати та програму
+  </li>
+</ul>
+
+<p>Контейнери VBScript не чутливі до регістру (великі/малі літери) у тексті скрипта. Тому можна писати як <em>wscript.echo «привіт»,</em> так і <em>WSCRIPT.ECHO «привіт</em>».</p>
+<p>Програми, представлені далі, часто виводять інформацію на екран, тому ми ще раз розглянемо методи виведення об’єкта wscript.</p>
+<p><span id="refheading1872532734444" name="refheading1872532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044786" name="toc535044786" class="odt-bookmark-anchor"></span></p>
+<h2 id="31">3.1. <span style="color: #4f81bd">Виведення інформації</span></h2>
+<p>Ми вже використовували метод <em>echo</em> об’єкта <em>wscript,</em> але цей об’єкт має й інші методи, що дозволяють виводити інформацію на екран, як показано в наступному скрипті:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000018500000062E235339D.png" width="389" height="98" style="display:inline-block; margin:4px;width:10.292cm;height:2.593cm;" class="odt-zoomable" data-zoom-src="images/100000000000018500000062E235339D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>un
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>deuxtrois
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>quatre
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>cinq
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Слід звернути увагу на наступні моменти:</p>
+<ul>
+  <li>Будь-який текст, розміщений після апострофа, вважається коментарем до скрипта і не інтерпретується WSH (рядок 1).
+  </li>
+  <li> Метод <i>echo </i>записує свої аргументи та переходить до наступного рядка, так само як і метод writeLine (рядки 2 та 6)
+  </li>
+  <li>метод <i>write </i>записує свої аргументи і не переходить до наступного рядка (рядок 3)
+  </li>
+  <li>позначка кінця рядка представлена послідовністю двох кодових символів ASCII — 13 та 10. Отже, рядок 4 представлений виразом chr(13) &amp; chr(10), де chr(i) — це символ з кодом ASCII i, а &amp; — оператор конкатенації рядків. Таким чином, «chat» &amp; «eau» утворює рядок «chateau».
+  </li>
+  <li>Позначку кінця рядка простіше представити за допомогою константи vbCRLF (рядок 5)
+  </li>
+</ul>
+
+<p><span id="refheading1872732734444" name="refheading1872732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044787" name="toc535044787" class="odt-bookmark-anchor"></span></p>
+<h2 id="32-e-vbscript">3.2. <span style="color: #4f81bd">E <strong>Написання команд у скрипті VBScript</strong></span></h2>
+<p>За замовчуванням кожна інструкція записується в окремому рядку. Проте можна записувати кілька інструкцій в одному рядку, розділяючи їх символом :, як у <em>inst1:inst2:inst3</em>. Якщо рядок занадто довгий, його можна розділити на частини. У цьому випадку різні частини команди повинні закінчуватися двома символами (пробіл)_. Повернемося до попереднього прикладу, переписавши команди по-іншому:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021D0000005123E5DAEC.png" width="541" height="81" style="display:inline-block; margin:4px;width:14.314cm;height:2.143cm;" class="odt-zoomable" data-zoom-src="images/100000000000021D0000005123E5DAEC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>un
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>deuxtrois
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>quatre
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>cinq
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1872932734444" name="refheading1872932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044788" name="toc535044788" class="odt-bookmark-anchor"></span></p>
+<h2 id="33-msgbox">3.3. <span style="color: #4f81bd">Запис за допомогою функції msgBox</span></h2>
+<p>Хоча в цьому документі ми майже виключно використовуємо об’єкт <em>wscript</em> для виведення тексту на екран, існує більш досконала функція для відображення інформації у вікні. Це функція <em>msgbox,</em> яка зазвичай використовується з трьома параметрами:</p>
+<p><strong>msgbox повідомлення, іконки+кнопки, заголовок</strong></p>
+<ul>
+  <li>message — це текст повідомлення, яке потрібно відобразити
+  </li>
+  <li>icônes+boutons (опціонально) — це число, яке вказує тип іконки та кнопок, що мають бути розміщені у вікні повідомлення. Найчастіше це число є сумою двох чисел: перше визначає іконку, друге — кнопки
+  </li>
+  <li>заголовок — це текст, який потрібно розмістити в рядку заголовка вікна повідомлення
+  </li>
+</ul>
+
+<p>Для визначення піктограми та кнопок у вікні повідомлення слід використовувати такі значення:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Константа</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Значення</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Опис</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOKOnly</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає лише кнопку <b>OK</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOKCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає кнопки <b>OK </b>та <b>«Скасувати</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbAbortRetryIgnore</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає кнопки <b>«Відмовитися»</b>, <b>«Спробувати ще раз» </b>та <b>«Пропустити</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYesNoCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає кнопки <b>«Так»</b>, <b>«Ні» </b>та <b>«Скасувати</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYesNo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає кнопки <b>«Так» </b>і <b>«Ні</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbRetryCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає кнопки <b>«Спробувати ще раз» </b>та <b>«Скасувати</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCritical</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">16</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає піктограму «Критичне повідомлення».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbQuestion</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">32</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає піктограму «Запит на попередження».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbExclamation</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">48</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає піктограму «Повідомлення про попередження».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbInformation</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">64</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відображає піктограму інформаційного повідомлення.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Перша кнопка є кнопкою за замовчуванням.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 256</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Друга кнопка є кнопкою за замовчуванням.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 512</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Третя кнопка є кнопкою за замовчуванням.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton4</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 768</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Четверта кнопка є кнопкою за замовчуванням.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbApplicationModal</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Модальне вікно; користувач повинен відповісти на повідомлення, перш ніж продовжити роботу в поточній програмі.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbSystemModal</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4096</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Модальна система; робота всіх додатків призупиняється, доки користувач не відповість на повідомлення.</div></td></tr></table>
+
+<p>Ось кілька прикладів:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000024300000091EB465C82.png" width="579" height="145" style="display:inline-block; margin:4px;width:15.319cm;height:3.836cm;" class="odt-zoomable" data-zoom-src="images/100000000000024300000091EB465C82.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000612496E7EB.png" width="106" height="97" style="display:inline-block; margin:4px;width:2.805cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000612496E7EB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006800000063BFE0B9B0.png" width="104" height="99" style="display:inline-block; margin:4px;width:2.752cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006800000063BFE0B9B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000084000000776EF25534.png" width="132" height="119" style="display:inline-block; margin:4px;width:3.493cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/1000000000000084000000776EF25534.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007E00000074CBC6883B.png" width="126" height="116" style="display:inline-block; margin:4px;width:3.334cm;height:3.069cm;" class="odt-zoomable" data-zoom-src="images/100000000000007E00000074CBC6883B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007F00000075DA191345.png" width="127" height="117" style="display:inline-block; margin:4px;width:3.36cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000007F00000075DA191345.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007E00000075ADFEF8D7.png" width="126" height="117" style="display:inline-block; margin:4px;width:3.334cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000007E00000075ADFEF8D7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C000000075BE989999.png" width="192" height="117" style="display:inline-block; margin:4px;width:5.08cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C000000075BE989999.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" colspan="3"><img src="images/100000000000017C000000768584D2B0.png" width="380" height="118" style="display:inline-block; margin:4px;width:10.054cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/100000000000017C000000768584D2B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table></td></tr></table>
+
+<p>У деяких випадках відображається інформаційне вікно, яке одночасно є вікном введення даних. Якщо ставиться запитання, то, наприклад, потрібно дізнатися, чи натиснув користувач кнопку <em>oui</em> чи кнопку <em>non</em>. Функція <em>msgBox</em> повертає результат, який ми не використовували в попередній програмі. Цей результат — ціле число, що позначає кнопку, яку користувач натиснув для закриття вікна відображення:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Константа</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Значення</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Вибрана кнопка</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOK</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">OK</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Скасувати</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbAbort</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Відмова</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbRetry</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Спробувати ще раз</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbIgnore</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Пропустити</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYes</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Так</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbNo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">7</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ні</div></td></tr></table>
+
+<p>Наступна програма демонструє використання результату функції msgBox. 4 рази з’являється вікно з кнопками «так», «ні» та «скасувати». Відповідаємо наступним чином:</p>
+<ol>
+  <li>натискаємо «Так»
+  </li>
+  <li>натискаємо «Ні»
+  </li>
+  <li>натискаємо «Скасувати»
+  </li>
+  <li>закрити вікно, не натискаючи жодної кнопки. Програма демонструє, що це еквівалентно натисканню кнопки «Скасувати».
+  </li>
+</ol>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002570000007692BD1954.png" width="599" height="118" style="display:inline-block; margin:4px;width:15.849cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/10000000000002570000007692BD1954.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006B00000063EFCFCB32.png" width="107" height="99" style="display:inline-block; margin:4px;width:2.831cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006B00000063EFCFCB32.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000069000000632AA3981E.png" width="105" height="99" style="display:inline-block; margin:4px;width:2.778cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/1000000000000069000000632AA3981E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000636DA25B2B.png" width="106" height="99" style="display:inline-block; margin:4px;width:2.805cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000636DA25B2B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006B000000658D6E56A8.png" width="107" height="101" style="display:inline-block; margin:4px;width:2.831cm;height:2.672cm;" class="odt-zoomable" data-zoom-src="images/100000000000006B000000658D6E56A8.png" /></td></tr></table></td></tr></table>
+
+<p><span id="toc535044789" name="toc535044789" class="odt-bookmark-anchor"></span>
+<span id="refheading1873132734444" name="refheading1873132734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="34-vbscript">3.4. <span style="color: #4f81bd">, дані, які можна використовувати у VBScript</span></h2>
+<p>VBscript підтримує лише один тип даних: <strong>variant</strong>. Значенням варіанту може бути число (4, 10,2), рядок символів («bonjour»), логічне значення (true/false), дата (#01/01/2002#), адреса об’єкта або сукупність усіх цих даних, розміщених у структурі, що називається масивом.</p>
+<p>Розглянемо наступну програму та її результати:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002600000023B1DFE3C70.png" width="604" height="568" style="display:inline-block; margin:4px;width:15.981cm;height:15.028cm;" class="odt-zoomable" data-zoom-src="images/10000000000002600000023B1DFE3C70.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>4
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>i=4
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>10,2
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>r1=10,2
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>0,014
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>r2=0,014
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>c1=bonjour
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>01/10/02
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>d1=01/10/02
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>10/01/02
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>d2=10/01/02
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>-1
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>b1=Vrai
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>0
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>b2=Faux
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>v=4
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>v=10,2
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>v=bonjour
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>v=01/10/02
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>v=Vrai
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі:</strong></p>
+<ul>
+  <li>деякі мови програмування (C, C++, Pascal, Java, C# тощо) вимагають попереднього оголошення змінної перед її використанням. Це оголошення полягає у вказівці імені змінної та типу даних, які вона може містити (ціле число, дійсне число, рядок, дата, логічне значення тощо). Оголошення змінних дає змогу:
+    <ul>
+      <li>визначити обсяг пам’яті, необхідний для змінної, оскільки різні типи даних потребують різного обсягу пам’яті
+      </li>
+      <li>перевірити узгодженість програми. Так, якщо <i>i </i>є цілим числом, а <i>c </i>— рядком символів, то множення <i>i </i>на <i>c </i>не має сенсу. Якщо типи змінних <i>i </i>та <i>c </i>були оголошені програмістом, програма, що аналізує код перед його виконанням, може повідомити про таку невідповідність.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Як і більшість скриптових мов з єдиним типом даних (Perl, Python, JavaScript тощо), VBScript дозволяє не оголошувати змінні. Саме це було зроблено у наведеному вище прикладі.</p>
+<ul>
+  <li>Звернімо увагу на синтаксис різних значень
+    <ul>
+      <li>10,2 у рядку 10 (десяткова крапка, а не кома). Зазначимо, що на екрані відображається саме 10,2.
+      </li>
+      <li>1.4e-2 у рядку 13 (науковий запис). На екрані відображається число 0,014
+      </li>
+      <li>[#01/10/2002#] (рядок 26) для позначення дати 10 січня 2002 року. Отже, VBScript використовує формат #mm/jj/aaaa# для представлення дати <i>jj </i>місяця <i>mm </i>року <i>aaaa</i>
+      </li>
+      <li>булеві значення true та false (істина/хиба) у рядках 31 та 34. Ці два значення представлені відповідно цілими числами -1 та 0, як показано у рядках 32 та 35. Коли булеве значення об&#x27;єднується з символьним рядком, ці значення перетворюються відповідно на рядки «Vrai» та «Faux», як показано в рядках 33 та 36. Зазначимо, що оператор об&#x27;єднання &amp; може використовуватися для об&#x27;єднання не лише рядків.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<ul>
+  <li>Оскільки змінна v не має призначеного типу, вона може послідовно приймати значення різних типів.
+  </li>
+</ul>
+
+<p><span id="toc535044790" name="toc535044790" class="odt-bookmark-anchor"></span>
+<span id="refheading1873332734444" name="refheading1873332734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="35-variant">3.5. <span style="color: #4f81bd">: підтипи типу variant</span></h2>
+<p>Ось що говорить офіційна документація про різні типи даних, які може містити variant:</p>
+<p><em>Окрім простого розрізнення між числом і рядком,</em> <strong><em>Variant</em></strong> <em>може розрізняти різні типи числової інформації. Наприклад, певна числова інформація представляє дату або час. Коли ця інформація використовується разом з іншими даними про дату або час, результат завжди виражається у вигляді дати або часу. Також доступні інші типи числової інформації — від булевих значень до великих чисел з плаваючою комою. Ці різні категорії інформації, які можуть міститися у</em> <strong><em>варіанті</em></strong><em>, є підтипами. У більшості випадків ви просто розміщуєте свої дані у</em> <strong><em>варіанті</em></strong><em>, і він поводиться найбільш доречним чином відповідно до цих даних.</em></p>
+<p><em>У наступній таблиці наведено різні підтипи, які можуть міститися у</em> <strong><em>Variant</em></strong><em>.</em></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Підтип</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Опис</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Empty</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Варіант </b>не ініціалізовано. Його значення дорівнює нулю для числових змінних і порожньому рядку (&quot;&quot;) для рядкових змінних.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Null</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Варіант </b>навмисно містить некоректні дані.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Boolean</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить <a href="../../../../../../st-2020/st-2020/cours/vbscript/vskeytrue.htm"><u><span style="color: #0563c1">значення True</span></u></a> (істина) або <a href="../../../../../../st-2020/st-2020/cours/vbscript/vskeyfalse.htm"><u><span style="color: #0563c1">False</span></u></a> (хиба).</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Byte</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить ціле число від 0 до 255.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Integer</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить ціле число від -32 768 до 32 767.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Валюта</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Від -922 337 203 685 477,5808 до 922 337 203 685 477,5807.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Long</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить ціле число від -2 147 483 648 до 2 147 483 647.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Single</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить число з плаваючою комою з одинарною точністю в діапазоні від -3,402823E38 до -1,401298E-45 для від’ємних значень; від 1,401298E-45 до 3,402823E38 для додатних значень.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Double</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить число з плаваючою комою подвійної точності від -1,79769313486232E308 до -4,94065645841247E-324 для від’ємних значень; від 4,94065645841247E-324 до 1,79769313486232E308 для додатних значень.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Дата (Час)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить число, що позначає дату в діапазоні від 1 січня 100 року до 31 грудня 9999 року.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Рядок</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить рядок змінної довжини, обмежений приблизно 2 мільярдами символів.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Об’єкт</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить об’єкт.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Error</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Містить номер помилки.</div></td></tr></table>
+
+<p><span id="refheading1873532734444" name="refheading1873532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044791" name="toc535044791" class="odt-bookmark-anchor"></span></p>
+<h2 id="36-c">3.6. <span style="color: #4f81bd"><strong>C</strong> <strong>изначити точний тип даних, що містяться у варіанті</strong></span></h2>
+<p>Змінна типу variant може містити дані різних типів. Іноді нам потрібно знати точний характер цих даних. Якщо в програмі ми записуємо <em>produit=nombre1*nombre2</em>, то припускаємо, що <em>nombre1</em> і <em>nombre2</em> — це два числові значення. Іноді ми не впевнені в цьому, оскільки ці значення можуть походити з введення з клавіатури, з файлу або з будь-якого зовнішнього джерела. Тоді нам потрібно перевірити тип даних, що містяться в <em>nombre1</em> та <em>nombre2</em>. Функція <em>typename(var)</em> дозволяє визначити тип даних, що містяться у змінній <em>var</em>. Ось кілька прикладів:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001D500000105A13C9E69.png" width="469" height="261" style="display:inline-block; margin:4px;width:12.409cm;height:6.906cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D500000105A13C9E69.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>var=1,type=Integer
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>var=deux,type=String
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>var=Vrai,type=Boolean
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>var=4,5,type=Double
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>var=11/10/01,type=Date
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Ще однією можливою функцією є <em>vartype(var),</em> яка повертає число, що позначає тип даних, які містяться у змінній <em>var</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Константа</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Значення</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Опис</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbEmpty</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Порожнє (не ініціалізовано)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbNull</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Null (відсутні дійсні дані)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbInteger</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ціле число</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbLong</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Довге ціле число</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbSingle</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Число з плаваючою комою (одинарна точність)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDouble</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Число з плаваючою комою подвійної точності</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCurrency</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Валютне число</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDate</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">7</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Дата</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbString</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">8</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Канал</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbObject</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">9</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Об&#x27;єкт автоматизації</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbError</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">10</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Помилка</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbBoolean</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">11</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Логічне значення</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbVariant</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Варіант (використовується лише з масивами варіантів)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDataObject</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Об’єкт, що не належить до Automation</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbByte</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">17</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Байт</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbArray</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">8192</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Таблиця</div></td></tr></table>
+
+<p><strong>Примітка</strong> Ці константи визначені в VBScript. Отже, ці імена можна використовувати в будь-якому місці вашого коду замість фактичних значень.</p>
+<p>Наведена вище інформація взята з документації до VBscript. Вона іноді містить неточності, що, ймовірно, пов’язано з копіюванням та вставкою з документації до VB. Функція <em>vartype</em> з VBScript виконує лише частину того, що зазначено вище.</p>
+<p>Попередня програма, переписана для <em>vartype,</em> дає такі результати:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000001072224CD0A.png" width="485" height="263" style="display:inline-block; margin:4px;width:12.832cm;height:6.959cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000001072224CD0A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>var=1,type=2
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>var=deux,type=8
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>var=Vrai,type=11
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>var=4,5,type=5
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>var=11/10/01,type=7
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1873732734444" name="refheading1873732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044792" name="toc535044792" class="odt-bookmark-anchor"></span></p>
+<h2 id="37-d">3.7. <span style="color: #4f81bd"><strong>D</strong> <strong>кларація змінних, що використовуються скриптом</strong></span></h2>
+<p>Ми вже зазначали, що оголошувати змінні, які використовує скрипт, не обов’язково. У цьому випадку, якщо ми напишемо:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">1) somme=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2) somme=<span style="font-weight:bold">smme</span>+10</span></span>
+</code></pre></div>
+
+<p>Якщо в інструкції 2 міститься друкарська помилка <em>«smme»</em> замість «somme», VBScript не повідомить про жодну помилку. Він вважатиме, що <em>«smme»</em> — це нова змінна. Він створить її та в контексті інструкції 2 використає, ініціалізувавши її значенням 0.</p>
+<p>Такі помилки може бути дуже важко виявити. Тому рекомендується примусово оголошувати змінні за допомогою директиви <strong><code>option explicit</code>,</strong> розміщеної на початку скрипта. Після цього кожна змінна має бути оголошена за допомогою оператора <strong><code>dim</code></strong> перед її першим використанням: </p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">option explicit</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dim somme</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1) somme=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2) somme=<span style="font-weight:bold">smme</span>+10</span></span>
+</code></pre></div>
+
+<p>У цьому прикладі VBScript повідомить про наявність неоголошеної змінної<strong>,</strong> як показано в пункті 2), про що свідчить наступний приклад:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013100000070D6922D66.png" width="305" height="112" style="display:inline-block; margin:4px;width:8.07cm;height:2.963cm;" class="odt-zoomable" data-zoom-src="images/100000000000013100000070D6922D66.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">dim1</span><span class="p">.</span><span class="n">vbs</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">Erreur</span><span class="w"> </span><span class="n">d</span><span class="c1">&#39;exécution Microsoft</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w"> </span><span class="n">VBScript</span><span class="p">:</span><span class="w"> </span><span class="n">Variable</span><span class="w"> </span><span class="n">non</span><span class="w"> </span><span class="n">d</span><span class="err">éfinie: &#39;smme&#39;</span>
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Хоча в коротких прикладах цього документа змінні здебільшого не оголошуються, ми будемо обов’язково оголошувати їх, щойно почнемо писати перші значущі скрипти. Тоді директива <strong>Option explicit</strong> використовуватиметься систематично.</p>
+<p><span id="refheading1873932734444" name="refheading1873932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044793" name="toc535044793" class="odt-bookmark-anchor"></span></p>
+<h2 id="38">3.8. <span style="color: #4f81bd"><strong>Функції перетворення в «</strong> <strong>»</strong></span></h2>
+<p>VBScript перетворює дані варіантів на рядки, числа, логічні значення тощо залежно від контексту. Здебільшого це працює добре, але іноді трапляються несподіванки, про що ми поговоримо пізніше. У таких випадках може знадобитися «примусове» визначення типу даних варіанту. VBscript має функції перетворення, які перетворюють вираз на різні типи даних. Ось деякі з них:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Cint (вираз)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">перетворює вираз на коротке ціле число (integer)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Clng (вираз)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">перетворює вираз на довге ціле число (long)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Cdbl (вираз)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">перетворює вираз у число типу «double»</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Csng (вираз)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">перетворює вираз у число типу «single»</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Ccur (вираз)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">перетворює вираз у валютну одиницю (currency)</div></td></tr></table>
+
+<p>Ось кілька прикладів:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028A00000248B842EA4D.png" width="604" height="543" style="display:inline-block; margin:4px;width:15.981cm;height:14.367cm;" class="odt-zoomable" data-zoom-src="images/100000000000028A00000248B842EA4D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>var=4,code type=8,nom type=String
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>var=4,code type=2,nom type=Integer
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>var=1000000,code type=8,nom type=String
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>var=1000000,code type=3,nom type=Long
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>var=3,4e-5,code type=8,nom type=String
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>var=0,000034,code type=5,nom type=Double
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>var=3,4e-5,code type=8,nom type=String
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>var=0,000034,code type=4,nom type=Single
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>var=1000,45,code type=8,nom type=String
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>var=1000,45,code type=6,nom type=Currency
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>var=14,code type=2,nom type=Integer
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>var=14,code type=8,nom type=String
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>var=1000,45,code type=5,nom type=Double
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>var=1000,code type=2,nom type=Integer
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>var=1000,75,code type=5,nom type=Double
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>var=1001,code type=2,nom type=Integer
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="toc535044794" name="toc535044794" class="odt-bookmark-anchor"></span>
+<span id="refheading1874132734444" name="refheading1874132734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="39">3.9. <span style="color: #4f81bd">: зчитування даних, введених з клавіатури</span></h2>
+<p>Об&#x27;єкт wscript дозволяє скрипту отримувати дані, введені з клавіатури. Метод <em>wscript.stdin.readLine</em> дозволяє зчитати рядок тексту, введений з клавіатури та підтверджений клавішею «Enter». Цей зчитаний рядок можна присвоїти змінній.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013C0000004A7580C8B3.png" width="316" height="74" style="display:inline-block; margin:4px;width:8.361cm;height:1.958cm;" class="odt-zoomable" data-zoom-src="images/100000000000013C0000004A7580C8B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Tapez votre nom : <span style="font-style:italic">st</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Bonjour st</span></span>
+</code></pre></div></td></tr></table>
+
+<p>Коментарі:</p>
+<ul>
+  <li>У стовпці результатів у рядку [Tapez votre nom : st] значення <i>st </i>є рядком, введеним користувачем.
+  </li>
+</ul>
+
+<p>Якщо текст, введений з клавіатури, являє собою число, він все одно розглядається насамперед як рядок символів, як показано в прикладі нижче:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001680000004C1B2D006F.png" width="360" height="76" style="display:inline-block; margin:4px;width:9.525cm;height:2.011cm;" class="odt-zoomable" data-zoom-src="images/10000000000001680000004C1B2D006F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>Tapez un nombre : 14
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>nombre lu=14,type=String
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Якщо це число бере участь в арифметичній операції, VBscript автоматично перетворить рядок на число, але не завжди. Розглянемо наступний приклад:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000188000000C40B47CABD.png" width="371" height="185" style="display:inline-block; margin:4px;width:9.816cm;height:4.895cm;" class="odt-zoomable" data-zoom-src="images/1000000000000188000000C40B47CABD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>nombre1 : 3
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>nombre2 : 4
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>3+4=34
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>3-4=-1
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>3x4=12
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>3/4=0,75
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>У результатах видно, що рядок 8 скрипта не виконався так, як очікувалося, оскільки (на жаль) у VBScript оператор + має два значення: додавання двох чисел або конкатенацію двох рядків (два рядки з’єднуються один з одним). Раніше ми бачили, що числа, введені з клавіатури, зчитуються як символьні рядки, і що VBScript перетворює їх на числа за потреби. Він правильно впорався з операціями -, *, /, які можуть використовувати лише числа, але не з оператором +, який також може використовувати символьні рядки. У цьому випадку він припустив, що ми хочемо об’єднати рядки.</p>
+<p>Простим рішенням цієї проблеми є перетворення рядків у числа одразу після їхнього зчитування, як показано в наступному вдосконаленому варіанті попередньої програми:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E500000132E9912AA0.png" width="370" height="234" style="display:inline-block; margin:4px;width:9.79cm;height:6.191cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E500000132E9912AA0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>nombre1 : 3
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>nombre1=3,type=String
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>nombre1=3,type=Long
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>nombre2 : 4
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>nombre2=4,type=String
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>nombre2=4,type=Long
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>3+4=7
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>3-4=-1
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a>3x4=12
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>3/4=0,75
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1874332734444" name="refheading1874332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044795" name="toc535044795" class="odt-bookmark-anchor"></span></p>
+<h2 id="310-s-inputbox">3.10. <span style="color: #4f81bd"><strong>S</strong> <strong>Введення даних за допомогою функції inputbox</strong></span></h2>
+<p>Іноді може знадобитися ввести дані через графічний інтерфейс, а не за допомогою клавіатури. У цьому випадку використовується функція <em>inputBox</em>. Вона підтримує багато параметрів, але найчастіше використовуються лише перші два:</p>
+<p><strong>reponse=inputBox(message,title)</strong></p>
+<ul>
+  <li><b>повідомлення</b>: питання, яке ви ставите користувачеві
+  </li>
+  <li><b>заголовок </b>(необов&#x27;язково): заголовок, який ви даєте вікну введення
+  </li>
+  <li><b>відповідь</b>: текст, введений користувачем. Якщо користувач закрив вікно, не надавши відповіді, <b>відповідь </b>є порожнім рядком.
+  </li>
+</ul>
+
+<p>Ось приклад, у якому запитуються ім’я та вік людини. Для імені ми вводимо інформацію та натискаємо OK. Для віку ми також вводимо інформацію, але натискаємо «Скасувати».</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015400000058BDB51C54.png" width="340" height="88" style="display:inline-block; margin:4px;width:8.996cm;height:2.328cm;" class="odt-zoomable" data-zoom-src="images/100000000000015400000058BDB51C54.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A00000097C484981F.png" width="362" height="151" style="display:inline-block; margin:4px;width:9.578cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A00000097C484981F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008500000063A2EA4688.png" width="133" height="99" style="display:inline-block; margin:4px;width:3.519cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000008500000063A2EA4688.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001690000009815026986.png" width="361" height="152" style="display:inline-block; margin:4px;width:9.551cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000001690000009815026986.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000648784CD3E.png" width="106" height="100" style="display:inline-block; margin:4px;width:2.805cm;height:2.646cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000648784CD3E.png" /></td></tr></table></td></tr></table>
+
+<p><span id="refheading1874532734444" name="refheading1874532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044796" name="toc535044796" class="odt-bookmark-anchor"></span></p>
+<h2 id="311-u">3.11. <span style="color: #4f81bd"><strong>U</strong> <strong>використання структурованих об&#x27;єктів</strong></span></h2>
+<p>За допомогою VBScript можна створювати об’єкти, що мають методи та властивості. Щоб не ускладнювати справу, ми розглянемо тут об’єкт із властивостями, але без методів. Уявімо собі людину. Вона має багато властивостей, що її характеризують: зріст, вагу, колір шкіри, очей, волосся... Ми зупинимося лише на двох: її ім’я та вік. Перш ніж почати використовувати об’єкти, потрібно створити «форма», яка дозволить їх створювати. У VBScript це робиться за допомогою <strong>класу</strong>. Клас <em>personne</em> можна визначити так:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">class personne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">    Dim</span><span style="color:#000000"> nom,age</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> class</span></span></span>
+</code></pre></div>
+
+<p>Саме інструкція [Dim nom,age] визначає дві властивості класу <em>personne</em>. Щоб створити екземпляри (їх називають інстанціями) класу <em>personne</em>, пишемо:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>set personne1=new personne
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>set personne2=new personne
+</code></pre></div></td></tr></table></div>
+<p>Чому не написати </p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>personne1=new personne
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>personne2=new personne
+</code></pre></div></td></tr></table></div>
+<p>Тому що варіант не може містити об’єкт. Він може містити лише його адресу. При написанні <em>set personne1=new personne</em> відбувається така послідовність подій:</p>
+<ol>
+  <li>створюється об’єкт <i>personne</i>. Це означає, що йому виділяється пам’ять.
+  </li>
+  <li>адреса цього об’єкта <i>personne </i>присвоюється змінній <i>personne1</i>
+  </li>
+</ol>
+
+<p>Тоді ми маємо таку схему розміщення в пам’яті для змінних <em>personne1</em> та <em>personne2</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000497000000F514788662.png" width="588" height="123" style="display:inline-block; margin:4px;width:15.545cm;height:3.242cm;" class="odt-zoomable" data-zoom-src="images/1000000000000497000000F514788662.png" /></td></tr></table>
+
+<p>Умовно можна сказати, що <em>personne1</em> є об’єктом <em>personne</em>. Таке неточне формулювання можна прийняти, якщо згадати, що <em>personne1</em> насправді є адресою об’єкта <em>personne</em>, а не самим об’єктом <em>personne</em>.</p>
+<p>Ми вже зазначали, що об’єкт <em>personne</em> має дві властивості: <em>nom</em> та <em>age</em>. Як використовувати ці властивості? За допомогою позначення <em>objet.propriété,</em> як було пояснено трохи вище. Отже,</p>
+<p><em>personne1.nom</em> позначає ім’я особи 1, а <em>personne1.age —</em> її вік. Ось коротка програма для ілюстрації:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001780000009C61977378.png" width="376" height="156" style="display:inline-block; margin:4px;width:9.948cm;height:4.128cm;" class="odt-zoomable" data-zoom-src="images/10000000000001780000009C61977378.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>p1=(dupont,18)
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Попередню програму можна змінити таким чином:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000113000000E1B892A957.png" width="275" height="225" style="display:inline-block; margin:4px;width:7.276cm;height:5.953cm;" class="odt-zoomable" data-zoom-src="images/1000000000000113000000E1B892A957.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>nom=dupont
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>age=18
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Тут ми використали конструкцію <em>with ... end with,</em> яка дозволяє «факторизувати» імена об’єктів у виразах. Конструкція <em>with p1 ... end with</em> у рядках 9–12 та 15–18 дозволяє згодом використовувати синтаксис <em>.nom</em> замість <em>p1.nom</em> та <em>.age</em> замість <em>p1.age</em>. Це дозволяє спростити написання інструкцій, у яких одна й та сама назва об’єкта використовується повторно.</p>
+<p><span id="refheading1874732734444" name="refheading1874732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044797" name="toc535044797" class="odt-bookmark-anchor"></span></p>
+<h2 id="312">3.12. <span style="color: #4f81bd">Присвоєння значення змінній</span></h2>
+<p>Існує дві інструкції для присвоєння значення змінній:</p>
+<ol>
+  <li>змінна=вираз
+  </li>
+  <li>set змінна=вираз
+  </li>
+</ol>
+
+<p>Форма 2 призначена для виразів, результатом яких є посилання на об&#x27;єкт. Для всіх інших типів виразів підходить форма 1. Різниця між цими двома формами полягає в наступному:</p>
+<ul>
+  <li>у операторі <i>variable=expression </i>змінній присвоюється значення. Якщо v1 і v2 — дві змінні, то запис v1=v2 присвоює значення v1 змінній v2. Таким чином, відбувається дублювання значення у двох різних місцях. Якщо згодом значення v2 змінюється, значення v1 залишається незмінним.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000023B0000008421180CC7.png" width="286" height="66" style="display:inline-block; margin:4px;width:7.555cm;height:1.75cm;" class="odt-zoomable" data-zoom-src="images/100000000000023B0000008421180CC7.png" /></td></tr></table>
+
+<ul>
+  <li>у операторі <i>set variable=expression </i>змінна отримує як значення адресу об’єкта. Якщо v1 і v2 — дві змінні, а v2 є адресою об’єкта obj2, то запис set v1=v2 присвоює v2 значення v1, тобто адресу об’єкта obj2. Коли скрипт потім оперує з v1 і v2, оперують не «значеннями» v1 і v2, а об’єктами, на які «вказують» v1 і v2, тобто в даному випадку одним і тим самим об’єктом. Кажуть, що v1 і v2 — це два посилання на один і той самий об’єкт, і маніпулювання ним через v1 або v2 не має жодної різниці. Інакше кажучи, зміна об’єкта, на який вказує v2, змінює об’єкт, на який вказує v1.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003B0000000E90473EECF.png" width="472" height="117" style="display:inline-block; margin:4px;width:12.488cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000003B0000000E90473EECF.png" /></td></tr></table>
+
+<p>Ось приклад:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000020A000001614638114F.png" width="487" height="353" style="display:inline-block; margin:4px;width:12.878cm;height:9.34cm;" class="odt-zoomable" data-zoom-src="images/100000000000020A000001614638114F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>i=4
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>j=4
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>i=4
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>j=5
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a>p1.nom=dupont
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>p1.age=18
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a>p1.nom=dupont
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a>p1.age=19
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a>p2.nom=dupont
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>p2.age=19
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1874932734444" name="refheading1874932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044798" name="toc535044798" class="odt-bookmark-anchor"></span></p>
+<h2 id="313">3.13. <span style="color: #4f81bd"><strong>Е</strong> <strong>оцінка виразів</strong></span></h2>
+<p>Основними операторами, що дозволяють обчислювати вирази, є такі:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Тип операторів</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Оператори</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Приклад</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" rowspan="4"><div style="margin:0 0 0.5em 0"><b>Арифметичні</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">+,-,*,/</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">mod</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">\</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">^</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" rowspan="2"><div style="margin:0 0 0.5em 0"><b>Порівняння</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;, &lt;=</div><div style="margin:0 0 0.5em 0">&gt;, &gt;=</div><div style="margin:0 0 0.5em 0">=,&lt;&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>a&lt;&gt;b </i>є істинним, якщо a відрізняється від b</div><div style="margin:0 0 0.5em 0"><i>a=b </i>є істинним, якщо a дорівнює b</div><div style="margin:0 0 0.5em 0">a та b можуть бути як числами, так і рядками символів. В останньому випадку chaine1&lt;chaine2, якщо в алфавітному порядку chaine1 стоїть перед chaine2. При порівнянні рядків великі літери стоять перед малими в алфавітному порядку.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Логіка</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">and, or, not, xor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Усі операнди тут є булевими.</div><div style="margin:0 0 0.5em 0"><i>bool1 or bool2 </i>є істинним, якщо bool1 або bool2 є істинним</div><div style="margin:0 0 0.5em 0"><i>bool1 and bool2 </i>є істинним, якщо bool1 і bool2 є істинними</div><div style="margin:0 0 0.5em 0"><i>not bool1 </i>є істинним, якщо bool1 є хибним, і навпаки</div><div style="margin:0 0 0.5em 0"><i>bool1 xor bool2 </i>є істинним, якщо істинним є лише одне з булевих значень bool1 або bool2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Конкатенація</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&amp;, +</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> Не рекомендується використовувати оператор + для об&#x27;єднання двох рядків через можливу плутанину з додаванням двох чисел. Тому слід використовувати виключно оператор &amp;.</div></td></tr></table>
+
+<p><span id="refheading1875132734444" name="refheading1875132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044799" name="toc535044799" class="odt-bookmark-anchor"></span></p>
+<h2 id="314-c">3.14. <span style="color: #4f81bd"><strong>C</strong> <strong>контроль виконання програми</strong></span></h2>
+<p><span id="refheading1875332734444" name="refheading1875332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044800" name="toc535044800" class="odt-bookmark-anchor"></span></p>
+<h3 id="3141-e">3.14.1. <span style="color: #4f81bd"><strong>E</strong> <strong>виконання дій за певних умов</strong></span></h3>
+<p>Інструкція VBScript, що дозволяє виконувати дії залежно від значення «істина»/«хиба» умови, має такий вигляд:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-bash">
+<span class="odt-code-line"><span class="odt-code-line-content">if expression then</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-vrai-1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">    </span><span style="font-style:italic">action-vrai-2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ..</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">else</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-faux-1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-faux-2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">end if</span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Спочатку обчислюється вираз <i>expression</i>. Цей вираз повинен мати булеве значення. Якщо його значення дорівнює «true», виконуються дії з <i>then, </i>інакше — дії з <i>else</i>, якщо він присутній.</div></td></tr></table>
+
+<p>Далі наведено програму, що демонструє різні варіанти конструкції «if-then-else»:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B8000000DA659D3AAB.png" width="440" height="218" style="display:inline-block; margin:4px;width:11.642cm;height:5.768cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B8000000DA659D3AAB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span>
+<span class="normal"><a href="#__codelineno-15-3">3</a></span>
+<span class="normal"><a href="#__codelineno-15-4">4</a></span>
+<span class="normal"><a href="#__codelineno-15-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>3 est plus grand que 0
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a>3 est plus grand que 2
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a>i=4
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a>4 est plus petit que 10
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a>i=3
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Коментарі:</p>
+<ul>
+  <li>у VBScript можна писати <i>instruction1:instruction2:... : instructionn </i>замість того, щоб писати по одній інструкції на рядок. Саме ця можливість була використана, наприклад, у рядку 10.
+  </li>
+</ul>
+
+<p><span id="refheading1875532734444" name="refheading1875532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044801" name="toc535044801" class="odt-bookmark-anchor"></span></p>
+<h3 id="3142-e">3.14.2. <span style="color: #4f81bd"><strong>E</strong> <strong>виконання дій повторно</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Цикл із відомим числом ітерацій</b></div><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">=</span>idébut<span class="w"> </span>to<span class="w"> </span>ifin<span class="w"> </span>step<span class="w"> </span>ipas
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span>actions
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>next
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><ol>
+  <li>змінна i тут називається змінною циклу. Вона може мати будь-яке ім&#x27;я
+  </li>
+  <li>i приймає початкове значення
+  </li>
+  <li>значення i порівнюється з ifin. Якщо i &lt;= ifin, виконуються дії, розташовані між for... next
+  </li>
+  <li>i збільшується на величину ipas (i = i + ipas)
+  </li>
+  <li>повертаємося до попереднього кроку 3. Після скінченної кількості кроків значення i перевищить ifin. Виконання скрипта продовжується з інструкції, що йде після next
+  </li>
+  <li>якщо приріст ipas є від’ємним, умова кроку 3 змінюється. Дії з for...next виконуються лише тоді, коли i &gt;= ifin.
+  </li>
+</ol>
+<div style="margin:0 0 0.5em 0">З циклу for можна вийти в будь-який момент за допомогою оператора <b>exit for</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Цикл з невідомою кількістю ітерацій</b></div><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">do</span><span class="w"> </span><span class="k">while</span><span class="w"> </span>condition
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span>actions
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>loop
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><ol>
+  <li>вираження умови обчислюється. Якщо воно істинне, виконуються дії з while...loop
+  </li>
+  <li>виконані дії могли змінити значення умови. Процес повертається до попереднього кроку 1.
+  </li>
+  <li>коли умовний вираз стає хибним, цикл завершується
+  </li>
+</ol>
+<div style="margin:0 0 0.5em 0">З циклу do while можна вийти в будь-який момент за допомогою оператора <b>exit do</b>.</div></td></tr></table>
+
+<p>Наведена нижче програма ілюструє ці моменти:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002440000019C731E707D.png" width="580" height="412" style="display:inline-block; margin:4px;width:15.346cm;height:10.901cm;" class="odt-zoomable" data-zoom-src="images/10000000000002440000019C731E707D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>i=0,tableau(i)=10,somme=10
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>i=1,tableau(i)=20,somme=30
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>i=2,tableau(i)=30,somme=60
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>i=3,tableau(i)=40,somme=100
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>i=0,tableau(i)=10,somme=10
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>i=1,tableau(i)=20,somme=30
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>i=2,tableau(i)=30,somme=60
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>i=1
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>i=2
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>i=3
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>i=4
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>i=5
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>i=6
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>i=7
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>i=8
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>i=9
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>i=10
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>i=11
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>i=1
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>i=2
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>i=3
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>i=4
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>i=5
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>i=6
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Примітка</strong>: На етапі розробки програми нерідко трапляється, що програма «зациклюється», c.a.d, тобто ніколи не зупиняється. Зазвичай програма виконує цикл, умову виходу з якого неможливо перевірити, як, наприклад, у наведеному нижче прикладі:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; нескінченна петля</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i=0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Do</span><span style="color:#000000"> </span><span style="color:#00007f">While</span><span style="color:#000000"> 1=1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  i=i+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Loop</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ще одна такого ж типу</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i=0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Do</span><span style="color:#000000"> </span><span style="color:#00007f">While</span><span style="color:#000000"> true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  i=i+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Loop</span></span>
+</code></pre></div>
+
+<p>Якщо запустити попередню програму, перший цикл ніколи не зупиниться самостійно. Його можна примусово зупинити, ввівши з клавіатури <strong>CTRL-C</strong> (одночасно утримуючи клавіші CTRL та C).</p>
+<p><span id="refheading1875732734444" name="refheading1875732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044802" name="toc535044802" class="odt-bookmark-anchor"></span></p>
+<h3 id="3143">3.14.3. <span style="color: #4f81bd">Завершення виконання програми</span></h3>
+<p>Інструкція <strong><em>wscript.quit n</em></strong> завершує виконання програми, повертаючи код помилки, рівний n. У DOS цей код помилки можна перевірити за допомогою команди if ERRORLEVEL n, яка є істинною, якщо код помилки, повернутий останньою виконаною програмою, &gt;=n. Розглянемо наступну програму та її результати:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001450000004D41CC124F.png" width="325" height="77" style="display:inline-block; margin:4px;width:8.599cm;height:2.037cm;" class="odt-zoomable" data-zoom-src="images/10000000000001450000004D41CC124F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>début
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Відразу після виконання програми видаються такі три команди DOS:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span>
+<span class="normal"><a href="#__codelineno-20-5">5</a></span>
+<span class="normal"><a href="#__codelineno-20-6">6</a></span>
+<span class="normal"><a href="#__codelineno-20-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a>C:\&gt;if ERRORLEVEL 5 echo 5
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a>C:\&gt;if ERRORLEVEL 4 echo 4
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a>4
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6"></a>C: &gt;if ERRORLEVEL 3 echo 3
+<a id="__codelineno-20-7" name="__codelineno-20-7"></a>3
+</code></pre></div></td></tr></table></div>
+<p>Команда DOS 1 перевіряє, чи код помилки, повернутий програмою, &gt;=5. Якщо так, вона виводить (echo) 5, інакше — нічого.</p>
+<p>Команда DOS 3 перевіряє, чи код помилки, повернутий програмою, &gt;=4. Якщо так, вона виводить 4, інакше — нічого.</p>
+<p>Команда DOS 5 перевіряє, чи код помилки, повернутий програмою, не менший за 3. Якщо так, вона виводить 3, інакше — нічого.</p>
+<p>З виведених результатів можна зробити висновок, що код помилки, повернутий програмою, дорівнював 4.</p>
+<p><span id="toc535044803" name="toc535044803" class="odt-bookmark-anchor"></span>
+<span id="refheading1875932734444" name="refheading1875932734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="315">3.15. <span style="color: #4f81bd">: масиви даних у варіанті</span></h2>
+<p>Варіант T може містити список значень. У такому випадку кажуть, що це масив. Масив T має різні властивості:</p>
+<ul>
+  <li>Доступ до елемента i масиву T здійснюється за допомогою синтаксису <b>T(i)</b>, де i — ціле число, яке називається індексом і лежить у діапазоні від 0 до n-1, якщо T містить n елементів.
+  </li>
+  <li>Індекс останнього елемента масиву T можна визначити за допомогою виразу <b>ubound(T)</b>. Кількість елементів масиву T дорівнює ubound(T)+1. Цю величину часто називають розміром масиву.
+  </li>
+  <li>Змінну T можна ініціалізувати порожнім масивом за допомогою синтаксису <b>T=array() </b>або набором елементів за допомогою синтаксису <b>T=array(елемент0, елемент1, ...., елементn)</b>
+  </li>
+  <li>До вже створеного масиву T можна додавати елементи. Для цього використовується оператор <b>redim preserve T(N)</b>, де N — новий індекс останнього елемента масиву T. Ця операція називається зміною розміру (redim). Ключове слово <b>preserve </b>вказує, що під час зміни розміру поточний вміст масиву має бути збережено. За відсутності цього ключового слова масив T змінюється за розміром, а його елементи видаляються.
+  </li>
+  <li>Елемент T(i) масиву T має тип variant і тому може містити будь-яке значення, зокрема масив. У цьому випадку позначення <b>T(i)(j) </b>означає елемент j масиву T(i).
+  </li>
+</ul>
+
+<p>Ці різноманітні властивості масивів проілюстровано в наступній програмі:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000228000001575F89DF38.png" width="487" height="343" style="display:inline-block; margin:4px;width:12.878cm;height:9.075cm;" class="odt-zoomable" data-zoom-src="images/1000000000000228000001575F89DF38.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>t1(0)=1
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>t1(1)=-4,5
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>t1(2)=deux
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>t1(3)=Vrai
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>t1(4)=10/01/02
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>t1=1:-4,5:deux:Vrai:10/01/02
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>t1(5)=10:20:30
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>t1(5)(1)=20
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>t1=1 ~ -4,5 ~ deux
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>t1=:::
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Коментарі</p>
+<ul>
+  <li>тут було використано функцію <b>join</b>, про яку детальніше йдеться трохи далі.
+  </li>
+</ul>
+
+<p><span id="toc535044804" name="toc535044804" class="odt-bookmark-anchor"></span>
+<span id="refheading1876132734444" name="refheading1876132734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="316">3.16. <span style="color: #4f81bd">Масиви змінних</span></h2>
+<p>У VBScript існує ще один спосіб використання масиву — це використання масивної змінної. На відміну від скалярних змінних, така змінна обов&#x27;язково повинна бути оголошена за допомогою оператора <strong>dim</strong>. Можливі різні варіанти оголошення:</p>
+<ul>
+  <li><b>dim масив(n) </b>оголошує статичний масив із n+1 елементів, пронумерованих від 0 до n. Розмір такого масиву не можна змінювати
+  </li>
+  <li><b>dim масив() </b>оголошує порожній динамічний масив. Щоб його можна було використовувати, його розмір потрібно змінити за допомогою оператора redim так само, як і для варіанту, що містить масив
+  </li>
+  <li><b>dim масив(n,m) </b>оголошує двовимірний масив розміром (n+1)*(m+1) елементів. Елемент (i,j) масиву позначається як <i>tableau(i,j)</i>. Зверніть увагу на відмінність від варіанту, де той самий елемент позначався б як <i>tableau(i)(j)</i>.
+  </li>
+</ul>
+
+<p>Чому існують два типи масивів, які, зрештою, дуже схожі? У документації до VBScript про це не згадується, і також не вказано, чи один із них є більш ефективним за інший. Надалі у наших прикладах ми будемо використовувати майже виключно масив у варіанті. Однак слід пам’ятати, що VBscript походить із мови Visual Basic, яка містить типізовані дані (integer, double, boolean тощо). У цьому випадку, якщо, наприклад, потрібно використовувати масив дійсних чисел, змінна типу «масив» буде ефективнішою, ніж змінна типу «варіант». Тоді для оголошення масиву дійсних чисел ми напишемо щось на кшталт <em>dim tableau(1000) as double</em> або просто <em>dim tableau() as double,</em> якщо масив є динамічним.</p>
+<p>Ось приклад, що ілюструє використання масивів:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E7000001FB07353B72.png" width="487" height="507" style="display:inline-block; margin:4px;width:12.885cm;height:13.414cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E7000001FB07353B72.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>t1(0)=1
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>t1(1)=-4,5
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>t1(2)=deux
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>t1(3)=Vrai
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>t1(4)=10/01/02
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>t1=1:-4,5:deux:Vrai:10/01/02
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>t2(0)=0
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>t2(1)(2)=30
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>t2=:::
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>t3(0,0)=0
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>t3(0,1)=1
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>t3(1,0)=10
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>t3(1,1)=11
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="toc535044805" name="toc535044805" class="odt-bookmark-anchor"></span>
+<span id="refheading1876332734444" name="refheading1876332734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="317-split-join">3.17. <span style="color: #4f81bd">функції split та join</span></h2>
+<p>Функції split та join дозволяють перетворювати рядок на масив і навпаки:</p>
+<ul>
+  <li>Якщо <b>T </b>— масив, а <b>car </b>— рядок, то<b> join(T,car) </b>— це рядок, утворений об’єднанням усіх елементів масиву T, кожен з яких відокремлений від наступного рядком <b>car</b>. Таким чином, join(array(1,2,3),&quot;abcd&quot;) дасть рядок &quot;1abcd2abcd3&quot;
+  </li>
+  <li>Якщо <b>C </b>— це рядок, що складається з послідовності полів, розділених рядком <b>car</b>, то функція <b>split(C,car) </b>повертає масив, елементи якого є окремими частинами рядка C. Так, split(&quot;1abcd2abcd3&quot;, &quot;abcd&quot;) поверне масив (1, 2, 3)
+  </li>
+</ul>
+
+<p>Ось приклад:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; перетворення масиву в рядок і навпаки</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; масив → рядок</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tableau=array(&quot;un&quot;,2,&quot;trois&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine=join(tableau,&quot;,&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo chaine</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; рядок → масив</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tableau2=split(chaine,&quot;,&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(tableau2)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo tableau2(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>un,2,trois
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>un
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>2
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>trois
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1876532734444" name="refheading1876532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044806" name="toc535044806" class="odt-bookmark-anchor"></span></p>
+<h2 id="318">3.18. <span style="color: #4f81bd">Масиви</span></h2>
+<p>Доступ до елемента масиву T можна отримати, знаючи його номер i. У цьому випадку він позначається як T(i). Існують масиви, доступ до елементів яких здійснюється не за номером, а за рядком символів. Типовим прикладом такого масиву є словник. Коли ми шукаємо значення слова в «Ларусі» або «Ле петіт Робер», ми отримуємо доступ до нього за допомогою самого слова. Цей словник можна представити у вигляді масиву з 2 стовпцями:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>слово1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">опис1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>слово2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">опис2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>слово3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">опис3</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>....</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Тоді можна було б писати щось на кшталт:</p>
+<p>словник(&quot;слово1&quot;)=&quot;опис1&quot;</p>
+<p>словник(&quot;слово2&quot;)=&quot;опис2&quot;</p>
+<p>...</p>
+<p>Це дуже нагадує роботу масиву, за винятком того, що індекси масиву — це не цілі числа, а символьні рядки. Такий тип масиву називають <strong>словником</strong> (або асоціативним масивом, хеш-таблицею), а індекси-символьні рядки — <strong>ключами</strong> словника (keys). Словники надзвичайно часто використовуються у світі інформатики. У кожного з нас є картка соціального страхування з номером. Цей номер однозначно ідентифікує нас і надає доступ до інформації, що стосується нас. У моделі «словник(&quot;ключ&quot;)=&quot;інформація&quot;» «ключ» тут буде номером соціального страхування, а «інформація» — усією інформацією про нас, що зберігається на комп’ютерах служби соціального страхування.</p>
+<p>У Windows доступний об’єкт ActiveX під <strong>назвою</strong> «Scripting.Dictionary», який дозволяє створювати словники та керувати ними. Об’єкт ActiveX — це програмний компонент, що надає інтерфейс, який можуть використовувати програми, написані на різних мовах, за умови дотримання стандарту використання об’єктів ActiveX. Отже, об’єкт Scripting.dictionary можна використовувати з мовами програмування Windows: JavaScript, Perl, Python, C, C++, VB, VBA тощо, а не лише з VBScript.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Об’єкт Scripting.Dictionary створюється за допомогою команди</div><div style="margin:0 0 0.5em 0">    <b>set dico=wscript.CreateObject(&quot;Scripting.Dictionary&quot;)</b></div><div style="margin:0 0 0.5em 0">або просто</div><div style="margin:0 0 0.5em 0">    <b>set dico=CreateObject(&quot;Scripting.Dictionary&quot;)</b></div><div style="margin:0 0 0.5em 0"><i>CreateObject </i>— це метод об’єкта WScript, що дозволяє створювати екземпляри об’єктів ActiveX. У версії 2 показано, що wscript може бути неявним об’єктом. Коли метод не можна «прив’язати» до об’єкта, контейнер WSH спробує прив’язати його до об’єкта wscript.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Після створення словника ми зможемо додавати до нього елементи за допомогою методу add:</div><div style="margin:0 0 0.5em 0">    <b>dico.add «ключ», значення</b></div><div style="margin:0 0 0.5em 0">створить новий запис у словнику, пов’язаний із ключем «ключ». Відповідне значення — це варіант, що містить довільні дані.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Щоб отримати значення, пов’язане з певним ключем, використовуємо метод <b>item </b>словника:</div><div style="margin:0 0 0.5em 0">    <b>var=dico.item(&quot;ключ&quot;)</b></div><div style="margin:0 0 0.5em 0">або    <b>set var=dico.item(&quot;ключ&quot;), </b>якщо значення, пов&#x27;язане з ключем, є об&#x27;єктом.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>4</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">За допомогою методу `<b>keys`</b> можна отримати набір усіх ключів словника у вигляді масиву змінної довжини:</div><div style="margin:0 0 0.5em 0">    <b>ключі = dic.keys</b></div><div style="margin:0 0 0.5em 0"><b>clés </b>— це масив, елементи якого можна перебирати.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>5</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">За допомогою методу <b>`items`</b> можна отримати набір значень словника у вигляді масиву:</div><div style="margin:0 0 0.5em 0">    <b>значення = dic.items</b></div><div style="margin:0 0 0.5em 0"><b>items </b>— це масив, елементи якого можна перебирати.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>6</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Наявність ключа можна перевірити за допомогою методу `<b>exists`</b>:</div><div style="margin:0 0 0.5em 0">    <b>dico.exists(&quot;ключ&quot;) </b>має значення «true», якщо ключ &quot;ключ&quot; існує у словнику</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>7</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">За допомогою методу <b>remove</b> можна видалити запис зі словника (ключ+значення):</div><div style="margin:0 0 0.5em 0">    <b>dico.remove(&quot;ключ&quot;) </b>видаляє запис зі словника, пов&#x27;язаний із ключем &quot;ключ&quot;.     <b>dico.removeall </b>видаляє всі ключі, c.a.d очищає словник.</div></td></tr></table>
+
+<p>Наступна програма використовує ці різні можливості:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; створення та використання словника</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Set</span><span style="color:#000000"> dico=CreateObject(&quot;Scripting.Dictionary&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; заповнення словника</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé1&quot;,&quot;valeur1&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé2&quot;,&quot;valeur2&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé3&quot;,&quot;valeur3&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; кількість елементів</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;Le dictionnaire a &quot; &amp; dico.count &amp; &quot; éléments&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; список ключів</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo cles(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; список значень</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des valeurs&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">valeurs=dico.items</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(valeurs)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo valeurs(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; список ключів та значень</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; пошук елементів</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ключ1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">If</span><span style="color:#000000"> dico.exists(&quot;clé1&quot;) </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">wscript.echo &quot;La clé clé1 existe dans le dictionnaire et la valeur associée est &quot; &amp; dico.item(&quot;clé1&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;La clé clé1  n&#x27;existe pas dans le dictionnaire&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ключ4  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">If</span><span style="color:#000000"> dico.exists(&quot;clé4&quot;) </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">wscript.echo &quot;La clé clé4 existe dans le dictionnaire et la valeur associée est &quot; &amp; dico.item(&quot;clé4&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;La clé clé4  n&#x27;existe pas dans le dictionnaire&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; видалення ключа 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.remove(&quot;clé1&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; список ключів та значень</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs après suppression de clé1&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; видалити все</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.removeall</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; список ключів та значень</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs après suppression de tous les éléments&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; кінець</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.quit 0</span></span>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Le dictionnaire a 3 éléments
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>liste des clés
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>clé1
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>clé2
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>clé3
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>liste des valeurs
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>valeur1
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>valeur2
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>valeur3
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>liste des clés et valeurs
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>dico(clé1)=valeur1
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>dico(clé2)=valeur2
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>dico(clé3)=valeur3
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>La clé clé1 existe dans le dictionnaire et la valeur associée est valeur1
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>La clé clé4  n&#39;existe pas dans le dictionnaire
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>liste des clés et valeurs après suppression de clé1
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>dico(clé2)=valeur2
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>dico(clé3)=valeur3
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>liste des clés et valeurs après suppression de tous les éléments
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1876732734444" name="refheading1876732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044807" name="toc535044807" class="odt-bookmark-anchor"></span></p>
+<h2 id="319">3.19. <span style="color: #4f81bd">Сортування масиву або словника</span></h2>
+<p>Часто виникає потреба в сортуванні масиву або словника за зростанням або спаданням значень або ключів (у випадку словника). Хоча в більшості мов програмування існують функції сортування, у VBScript їх, здається, немає. Це є недоліком.</p>
+<p><span id="refheading1876932734444" name="refheading1876932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044808" name="toc535044808" class="odt-bookmark-anchor"></span></p>
+<h2 id="320">3.20. <span style="color: #4f81bd">Аргументи програми</span></h2>
+<p>Можна викликати програму VBScript, передаючи їй параметри, як у цьому прикладі:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>cscript prog1.vbs arg1 arg2 .... argn
+</code></pre></div>
+<p>Це дозволяє користувачеві передавати інформацію програмі. Як програма отримує ці дані? Розглянемо таку програму:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001A90000009CBB72DF77.png" width="425" height="156" style="display:inline-block; margin:4px;width:11.245cm;height:4.128cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A90000009CBB72DF77.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>C:\&gt;cscript arg1.vbs a b c
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>Il y a 3 arguments
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>a
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>b
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>c
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі</strong></p>
+<ul>
+  <li><i>WScript.Arguments </i>— це колекція аргументів, переданих скрипту
+  </li>
+  <li>колекція C — це об’єкт, який має
+    <ul>
+      <li>властивість <i>count, </i>яка є кількістю елементів у колекції
+      </li>
+      <li>метод <i>C(i), </i>який повертає i-й елемент колекції
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="refheading1877132734444" name="refheading1877132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044809" name="toc535044809" class="odt-bookmark-anchor"></span></p>
+<h2 id="321-impots">3.21. <span style="color: #4f81bd">Перше застосування: IMPOTS</span></h2>
+<p>Запропонуємо написати програму, яка дозволяє обчислити податок платника податків. Розглянемо спрощений випадок, коли платник податків має лише одну заробітну плату, яку потрібно задекларувати:</p>
+<ul>
+  <li>розраховуємо кількість часток працівника <b>nbParts = nbEnfants/2 + 1</b>, якщо він не одружений, <b>nbEnfants/2+2</b>, якщо він одружений, де <i>nbEnfants </i>— кількість його дітей.
+  </li>
+  <li>розраховується його оподатковуваний дохід <b>R = 0,72*S, </b>де S — його річна заробітна плата
+  </li>
+  <li>розраховується його сімейний коефіцієнт <b>Q = R/N</b>
+  </li>
+</ul>
+
+<p>розраховуємо його податок I на основі таких даних</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12620,0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13190</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,05</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">631</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">15640</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1290,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">24740</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,15</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2072,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">31810</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3309,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">39970</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,25</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4900</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">48360</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6898,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">55790</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,35</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">9316,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">92970</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12106</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">127860</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,45</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">16754,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">151250</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,50</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">23147,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">172040</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,55</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">30710</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">195 000</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,60</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">39312</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,65</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">49 062</div></td></tr></table>
+
+<p>Кожен рядок містить 3 поля. Щоб обчислити податок I, шукаємо перший рядок, у якому <em>QF &lt;= поле1</em>. Наприклад, якщо QF = 30000, то буде знайдено рядок </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>    24740        0.15        2072.5
+</code></pre></div>
+<p>Тоді податок I дорівнює <strong>0,15*R - 2072,5*nbParts</strong>. Якщо QF є таким, що співвідношення <em>QF&lt;=поле1</em> ніколи не виконується, то використовуються коефіцієнти останнього рядка. У даному випадку:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>    0                0.65        49062
+</code></pre></div>
+<p>що дає податок I = 0,65*R - 49062*nbParts.</p>
+<p>Програма виглядає так:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1">&#39; розрахунок податку платника податків</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="c1">&#39; програму слід запускати з трьома параметрами: одружений, діти, заробітна плата</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c1">&#39; одружений: символ O, якщо одружений, N, якщо неодружений</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="c1">&#39; діти: кількість дітей</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1">&#39; зарплата: річна зарплата без копійок</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="c1">&#39; перевірка правильності даних не проводиться, але</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="c1">&#39; перевіряється, чи їх дійсно три</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="c1">&#39; обов’язкове оголошення змінних</span>
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
+<a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>
+<a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="c1">&#39; перевіряється наявність 3 аргументів</span>
+<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbArguments</span>
+<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="n">nbArguments</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">.</span><span class="n">count</span>
+<a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="k">If</span><span class="w"> </span><span class="n">nbArguments</span><span class="o">&lt;&gt;</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;Syntaxe : pg marié enfants salaire&quot;</span>
+<a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;marié : caractère O si marié, N si non marié&quot;</span>
+<a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;enfants : nombre d&#39;enfants&quot;</span>
+<a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;salaire : salaire annuel sans les centimes&quot;</span>
+<a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="w">     </span><span class="c1">&#39; зупинка з кодом помилки 1</span>
+<a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a>
+<a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a><span class="c1">&#39; отримуємо аргументи без перевірки їхньої правильності</span>
+<a id="__codelineno-29-26" name="__codelineno-29-26" href="#__codelineno-29-26"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">marie</span><span class="p">,</span><span class="w"> </span><span class="nv">enfants</span><span class="p">,</span><span class="w"> </span><span class="nv">salaire</span>
+<a id="__codelineno-29-27" name="__codelineno-29-27" href="#__codelineno-29-27"></a><span class="k">If</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;O&quot;</span><span class="w"> </span><span class="ow">Or</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-28" name="__codelineno-29-28" href="#__codelineno-29-28"></a><span class="w">    </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span>
+<a id="__codelineno-29-29" name="__codelineno-29-29" href="#__codelineno-29-29"></a><span class="k">Else</span>
+<a id="__codelineno-29-30" name="__codelineno-29-30" href="#__codelineno-29-30"></a><span class="w">    </span><span class="n">marie</span><span class="o">=</span><span class="no">false</span>
+<a id="__codelineno-29-31" name="__codelineno-29-31" href="#__codelineno-29-31"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-32" name="__codelineno-29-32" href="#__codelineno-29-32"></a><span class="c1">&#39; «діти» — це ціле число</span>
+<a id="__codelineno-29-33" name="__codelineno-29-33" href="#__codelineno-29-33"></a><span class="n">enfants</span><span class="o">=</span><span class="nb">cint</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-29-34" name="__codelineno-29-34" href="#__codelineno-29-34"></a><span class="c1">&#39; «salaire» — це ціле число типу «long»</span>
+<a id="__codelineno-29-35" name="__codelineno-29-35" href="#__codelineno-29-35"></a><span class="n">salaire</span><span class="o">=</span><span class="nb">clng</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-29-36" name="__codelineno-29-36" href="#__codelineno-29-36"></a>
+<a id="__codelineno-29-37" name="__codelineno-29-37" href="#__codelineno-29-37"></a><span class="c1">&#39; необхідні для розрахунку податку дані задаються у 3 масивах</span>
+<a id="__codelineno-29-38" name="__codelineno-29-38" href="#__codelineno-29-38"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">limites</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffn</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffr</span>
+<a id="__codelineno-29-39" name="__codelineno-29-39" href="#__codelineno-29-39"></a><span class="n">limites</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">12620</span><span class="p">,</span><span class="mi">13190</span><span class="p">,</span><span class="mi">15640</span><span class="p">,</span><span class="mi">24740</span><span class="p">,</span><span class="mi">31810</span><span class="p">,</span><span class="mi">39970</span><span class="p">,</span><span class="mi">48360</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-40" name="__codelineno-29-40" href="#__codelineno-29-40"></a><span class="mi">55790</span><span class="p">,</span><span class="mi">92970</span><span class="p">,</span><span class="mi">127860</span><span class="p">,</span><span class="mi">151250</span><span class="p">,</span><span class="mi">172040</span><span class="p">,</span><span class="mi">195000</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-29-41" name="__codelineno-29-41" href="#__codelineno-29-41"></a><span class="n">coeffr</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.35</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-42" name="__codelineno-29-42" href="#__codelineno-29-42"></a><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.55</span><span class="p">,</span><span class="mf">0.6</span><span class="p">,</span><span class="mf">0.65</span><span class="p">)</span>
+<a id="__codelineno-29-43" name="__codelineno-29-43" href="#__codelineno-29-43"></a><span class="n">coeffn</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">631</span><span class="p">,</span><span class="mf">1290.5</span><span class="p">,</span><span class="mf">2072.5</span><span class="p">,</span><span class="mf">3309.5</span><span class="p">,</span><span class="mi">4900</span><span class="p">,</span><span class="mf">6898.5</span><span class="p">,</span><span class="mf">9316.5</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-44" name="__codelineno-29-44" href="#__codelineno-29-44"></a><span class="mi">12106</span><span class="p">,</span><span class="mf">16754.5</span><span class="p">,</span><span class="mf">23147.5</span><span class="p">,</span><span class="mi">30710</span><span class="p">,</span><span class="mi">39312</span><span class="p">,</span><span class="mi">49062</span><span class="p">)</span>
+<a id="__codelineno-29-45" name="__codelineno-29-45" href="#__codelineno-29-45"></a>
+<a id="__codelineno-29-46" name="__codelineno-29-46" href="#__codelineno-29-46"></a><span class="c1">&#39; розраховується кількість часток</span>
+<a id="__codelineno-29-47" name="__codelineno-29-47" href="#__codelineno-29-47"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbParts</span>
+<a id="__codelineno-29-48" name="__codelineno-29-48" href="#__codelineno-29-48"></a><span class="k">If</span><span class="w"> </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-49" name="__codelineno-29-49" href="#__codelineno-29-49"></a><span class="w">    </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+<a id="__codelineno-29-50" name="__codelineno-29-50" href="#__codelineno-29-50"></a><span class="k">Else</span>
+<a id="__codelineno-29-51" name="__codelineno-29-51" href="#__codelineno-29-51"></a><span class="w">    </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-29-52" name="__codelineno-29-52" href="#__codelineno-29-52"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-53" name="__codelineno-29-53" href="#__codelineno-29-53"></a><span class="k">If</span><span class="w"> </span><span class="n">enfants</span><span class="o">&gt;=</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">nbParts</span><span class="o">=</span><span class="n">nbParts</span><span class="o">+</span><span class="mf">0.5</span>
+<a id="__codelineno-29-54" name="__codelineno-29-54" href="#__codelineno-29-54"></a>
+<a id="__codelineno-29-55" name="__codelineno-29-55" href="#__codelineno-29-55"></a><span class="c1">&#39; розраховуємо сімейний коефіцієнт та оподатковуваний дохід</span>
+<a id="__codelineno-29-56" name="__codelineno-29-56" href="#__codelineno-29-56"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">revenu</span><span class="p">,</span><span class="w"> </span><span class="nv">qf</span>
+<a id="__codelineno-29-57" name="__codelineno-29-57" href="#__codelineno-29-57"></a><span class="n">revenu</span><span class="o">=</span><span class="mf">0.72</span><span class="o">*</span><span class="n">salaire</span>
+<a id="__codelineno-29-58" name="__codelineno-29-58" href="#__codelineno-29-58"></a><span class="n">qf</span><span class="o">=</span><span class="n">revenu</span><span class="o">/</span><span class="n">nbParts</span>
+<a id="__codelineno-29-59" name="__codelineno-29-59" href="#__codelineno-29-59"></a>
+<a id="__codelineno-29-60" name="__codelineno-29-60" href="#__codelineno-29-60"></a><span class="c1">&#39; розраховується податок</span>
+<a id="__codelineno-29-61" name="__codelineno-29-61" href="#__codelineno-29-61"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">impot</span>
+<a id="__codelineno-29-62" name="__codelineno-29-62" href="#__codelineno-29-62"></a><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-29-63" name="__codelineno-29-63" href="#__codelineno-29-63"></a><span class="k">Do</span><span class="w"> </span><span class="k">While</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="nb">ubound</span><span class="p">(</span><span class="n">limites</span><span class="p">)</span><span class="w"> </span><span class="ow">And</span><span class="w"> </span><span class="n">qf</span><span class="o">&gt;</span><span class="n">limites</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-29-64" name="__codelineno-29-64" href="#__codelineno-29-64"></a><span class="w">    </span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-29-65" name="__codelineno-29-65" href="#__codelineno-29-65"></a><span class="k">Loop</span>
+<a id="__codelineno-29-66" name="__codelineno-29-66" href="#__codelineno-29-66"></a><span class="n">impot</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">revenu</span><span class="o">*</span><span class="n">coeffr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">-</span><span class="n">nbParts</span><span class="o">*</span><span class="n">coeffn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<a id="__codelineno-29-67" name="__codelineno-29-67" href="#__codelineno-29-67"></a>
+<a id="__codelineno-29-68" name="__codelineno-29-68" href="#__codelineno-29-68"></a><span class="c1">&#39; виводиться результат</span>
+<a id="__codelineno-29-69" name="__codelineno-29-69" href="#__codelineno-29-69"></a><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;impôt=&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">impot</span>
+<a id="__codelineno-29-70" name="__codelineno-29-70" href="#__codelineno-29-70"></a>
+<a id="__codelineno-29-71" name="__codelineno-29-71" href="#__codelineno-29-71"></a><span class="c1">&#39; програма завершується без помилок</span>
+<a id="__codelineno-29-72" name="__codelineno-29-72" href="#__codelineno-29-72"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-30-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-30-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-30-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-30-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-30-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-30-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-30-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-30-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-30-10">10</a></span>
+<span class="normal"><a href="#__codelineno-30-11">11</a></span>
+<span class="normal"><a href="#__codelineno-30-12">12</a></span>
+<span class="normal"><a href="#__codelineno-30-13">13</a></span>
+<span class="normal"><a href="#__codelineno-30-14">14</a></span>
+<span class="normal"><a href="#__codelineno-30-15">15</a></span>
+<span class="normal"><a href="#__codelineno-30-16">16</a></span>
+<span class="normal"><a href="#__codelineno-30-17">17</a></span>
+<span class="normal"><a href="#__codelineno-30-18">18</a></span>
+<span class="normal"><a href="#__codelineno-30-19">19</a></span>
+<span class="normal"><a href="#__codelineno-30-20">20</a></span>
+<span class="normal"><a href="#__codelineno-30-21">21</a></span>
+<span class="normal"><a href="#__codelineno-30-22">22</a></span>
+<span class="normal"><a href="#__codelineno-30-23">23</a></span>
+<span class="normal"><a href="#__codelineno-30-24">24</a></span>
+<span class="normal"><a href="#__codelineno-30-25">25</a></span>
+<span class="normal"><a href="#__codelineno-30-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1"></a>C:\&gt;cscript impots1.vbs o 2 200000
+<a id="__codelineno-30-2" name="__codelineno-30-2"></a>
+<a id="__codelineno-30-3" name="__codelineno-30-3"></a>impôt=22504
+<a id="__codelineno-30-4" name="__codelineno-30-4"></a>
+<a id="__codelineno-30-5" name="__codelineno-30-5"></a>C:\&gt;cscript impots1.vbs o 2 20000
+<a id="__codelineno-30-6" name="__codelineno-30-6"></a>
+<a id="__codelineno-30-7" name="__codelineno-30-7"></a>impôt=0
+<a id="__codelineno-30-8" name="__codelineno-30-8"></a>
+<a id="__codelineno-30-9" name="__codelineno-30-9"></a>C:\&gt;cscript impots1.vbs o 2 2000000
+<a id="__codelineno-30-10" name="__codelineno-30-10"></a>
+<a id="__codelineno-30-11" name="__codelineno-30-11"></a>impôt=746064
+<a id="__codelineno-30-12" name="__codelineno-30-12"></a>
+<a id="__codelineno-30-13" name="__codelineno-30-13"></a>C:\&gt;cscript impots1.vbs n 2 200000
+<a id="__codelineno-30-14" name="__codelineno-30-14"></a>
+<a id="__codelineno-30-15" name="__codelineno-30-15"></a>impôt=33388
+<a id="__codelineno-30-16" name="__codelineno-30-16"></a>
+<a id="__codelineno-30-17" name="__codelineno-30-17"></a>C:\&gt;cscript impots1.vbs n 3 200000
+<a id="__codelineno-30-18" name="__codelineno-30-18"></a>
+<a id="__codelineno-30-19" name="__codelineno-30-19"></a>impôt=22504
+<a id="__codelineno-30-20" name="__codelineno-30-20"></a>
+<a id="__codelineno-30-21" name="__codelineno-30-21"></a>C:\&gt;cscript impots1.vbs
+<a id="__codelineno-30-22" name="__codelineno-30-22"></a>
+<a id="__codelineno-30-23" name="__codelineno-30-23"></a>Syntaxe : pg marié enfants salaire
+<a id="__codelineno-30-24" name="__codelineno-30-24"></a>marié : caractère O si marié, N si non marié
+<a id="__codelineno-30-25" name="__codelineno-30-25"></a>enfants : nombre d&#39;enfants
+<a id="__codelineno-30-26" name="__codelineno-30-26"></a>salaire : salaire annuel sans les centimes
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі:</strong></p>
+<ul>
+  <li>програма використовує те, що було розглянуто раніше (оголошення змінних, аргументи, зміни типів, умови, цикли, масив у варіанті)
+  </li>
+  <li>вона не перевіряє правильність даних, що було б ненормальним у реальній програмі
+  </li>
+  <li>Складність полягає лише в циклі while. Він має на меті визначити індекс i масиву limites, для якого виконується умова limites(i)&gt;qf, причому для i&lt;ubound(limites) (c.a.d. Тут i&lt;13), оскільки останній елемент масиву limites не має значення.  Його було додано виключно для того, щоб перевірка <span style="color: #000000">[Do While i&lt;ubound(limites) And qf&gt;limites(i)] </span>могла бути виконана для i=13. У цьому випадку перевірка має вигляд 13&lt;13 and qf&gt;limites(13), і тому (у VBScript) необхідно, щоб limites(13) існував. При виході з циклу while останнє обчислене значення i дозволяє обчислити податок: <span style="color: #000000">[impot=int(revenu*coeffr(i)-nbParts*coeffn(i))].</span>
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Цей навчальний курс, написаний <strong>Сержем Тахе</strong>, надається громадськості на умовах
+        <em>Creative Commons «Вказання авторства — Без комерційного використання —
+        Поширення на тих самих умовах 3.0 без змін</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

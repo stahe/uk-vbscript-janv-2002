@@ -1,0 +1,1370 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Вступ до мови програмування VBScript на прикладах">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/uk-vbscript-janv-2002/funktsiyi-ta-protseduri.html">
+      
+      
+        <link rel="prev" href="obrobka-pomilok.html">
+      
+      
+        <link rel="next" href="tekstovi-faili.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>5. Функції та процедури - Вступ до мови програмування VBScript на прикладах</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Вступ до мови програмування VBScript на прикладах";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-header__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Вступ до мови програмування VBScript на прикладах
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Функції та процедури
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в темний режим"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перейти в темний режим" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в світлий режим"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перейти в світлий режим" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-nav__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Вступ до мови програмування VBScript на прикладах
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ласкаво просимо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vstup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Вступ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="konteksti-vikonannia-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Контексти виконання VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="osnovi-programuvannia-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Основи програмування VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="obrobka-pomilok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Обробка помилок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Функції та процедури
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="funktsiyi-ta-protseduri.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Функції та процедури
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Вбудовані функції VBScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Модульне програмування
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Функції та процедури VBScript
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Функції та процедури VBScript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#531-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.1. Оголошення функцій та процедур VBScript
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#532" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.2. Способи передачі параметрів функції або процедури
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#533" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.3. Синтаксис виклику функцій і процедур
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#534" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.4. Деякі приклади функцій
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#535" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.5. Вихідний параметр або результат функції
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Програма Vbscript для сортування значень
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-impots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Програма IMPOTS у модульній формі
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tekstovi-faili.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Текстові файли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading1878332734444" name="refheading1878332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044815" name="toc535044815" class="odt-bookmark-anchor"></span></p>
+<h1 id="5">5. <span style="color: #365f91">Функції та процедури</span></h1>
+<p><span id="refheading1878532734444" name="refheading1878532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044816" name="toc535044816" class="odt-bookmark-anchor"></span></p>
+<h2 id="51-vbscript">5.1. <span style="color: #4f81bd">Вбудовані функції VBScript</span></h2>
+<p>Багатство мови значною мірою залежить від її бібліотеки функцій, які можуть бути інкапсульовані в об’єкти під назвою методів. З цієї точки зору можна вважати, що VBScript є досить бідним.</p>
+<p>У наступній таблиці наведено функції VBScript, що не входять до об’єктів. Ми не будемо їх детально описувати. Зазвичай їхні назви вказують на їхнє призначення. Для отримання детальної інформації про конкретну функцію читач може звернутися до документації.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Abs</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Array</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Asc</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Atn</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CBool</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CByte</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CCur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CDate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CDbl</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Chr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CInt</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CLng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Перетворення</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Cos</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CreateObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CSng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Дата</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateAdd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateDiff</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DatePart</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateSerial</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateValue</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">День</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Похідні математичні дисципліни</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Оцінка</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Експ</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Фільтр</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatCurrency</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatDateTime</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatNumber</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatPercent</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetLocale</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetRef</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Шістнадцятковий</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Година</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InputBox</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InStr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InStrRev</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Інтервал, Фіксований</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsArray</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsDate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsEmpty</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsNull</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsNumeric</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Приєднатися</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LBound</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LCase</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ліворуч</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Len</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LoadPicture</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Log</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LTrim; RTrim; та обрізки</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Математика</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Середня</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Хвилина</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Місяць</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MonthName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MsgBox</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Зараз</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Жовтень</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Замінити</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">RGB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Праворуч</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Rnd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Round</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngine</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineBuildVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineMajorVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineMinorVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Другий</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SetLocale</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Підпис</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sin</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Пробіл</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Спліт</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sqr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">StrComp</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">String</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Тан</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Час</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Таймер</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TimeSerial</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TimeValue</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TypeName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UBound</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UCase</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VarType</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">День тижня</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">WeekdayName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Рік</div></td></tr></table>
+
+<p><span id="refheading1878732734444" name="refheading1878732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044817" name="toc535044817" class="odt-bookmark-anchor"></span></p>
+<h2 id="52">5.2. <span style="color: #4f81bd">Модульне програмування</span></h2>
+<p>Описати запрограмоване рішення задачі — це описати послідовність елементарних дій, які може виконати комп&#x27;ютер і які здатні вирішити задачу. Залежно від мови програмування ці елементарні операції є більш-менш складними. Наприклад, серед них є:</p>
+<ul>
+  <li>зчитування даних з клавіатури або з диска         
+  </li>
+  <li>запис даних на екран, на принтер, на диск тощо
+  </li>
+  <li>обчислення виразів
+  </li>
+  <li>переміщення по файлу
+  </li>
+  <li>...
+  </li>
+</ul>
+
+<p>Опис складної задачі може вимагати кількох тисяч таких елементарних інструкцій і навіть більше. У такому разі людському розуму дуже важко охопити програму в цілому. З огляду на цю складність у сприйнятті проблеми в цілому, її розкладають на підпроблеми, які простіше вирішити. Розглянемо таку задачу: відсортувати список числових значень, введених з клавіатури, та вивести відсортований список на екран.</p>
+<p>Спочатку можна описати рішення у такій формі:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>  début
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        lire les valeurs et les mettre dans un tableau T
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        trier le tableau T
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        écrire les valeurs triées du tableau T à l&#39;écran
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  fin
+</code></pre></div>
+<p>Ми розклали задачу на 3 підзадачі, які простіше вирішити. Алгоритмічний запис часто є більш формалізованим, ніж попередній, і алгоритм буде виглядати приблизно так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   début
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>         lire_tableau(T)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>         trier_tableau(T)
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>         écrire_tableau(T)
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>   fin
+</code></pre></div>
+<p>де T — масив. Операції </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    . lire_tableau(T)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    . trier_tableau(T)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    . écrire_tableau(T)
+</code></pre></div>
+<p>є неелементарними операціями, які, у свою чергу, мають бути описані за допомогою елементарних операцій. Це здійснюється в так званих модулях. Дані T називаються параметрами модуля. Це інформація, яку програма-викликач передає модулю, що викликається (вхідний параметр), або отримує від нього (вихідний параметр). Отже, параметри модуля — це інформація, яка обмінюється між програмою-викликом та модулем, що викликається.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">модуль <i>lire_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017E0000008A7F5CD177.png" width="191" height="69" style="display:inline-block; margin:4px;width:5.054cm;height:1.826cm;" class="odt-zoomable" data-zoom-src="images/100000000000017E0000008A7F5CD177.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">модуль <i>trier_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014F000000D8414BA015.png" width="168" height="108" style="display:inline-block; margin:4px;width:4.433cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/100000000000014F000000D8414BA015.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">модуль <i>écrire_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000200000000AD49850B97.png" width="256" height="87" style="display:inline-block; margin:4px;width:6.773cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AD49850B97.png" /></td></tr></table>
+
+<p>Модуль <em>lire_tableau(T)</em> можна описати наступним чином:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">début</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    écrire &quot;Tapez la suite de valeurs à trier sous la forme val1 val2 ... : &quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    lire <span style="font-style:italic">valeurs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    construire tableau <span style="font-style:italic">T</span> à partir de la chaîne <span style="font-style:italic">valeurs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+</code></pre></div>
+
+<p>Тут ми достатньо докладно описали модуль <em>lire_tableau</em>. Дійсно, три необхідні дії мають безпосередній відповідник у VBScript. Остання дія вимагатиме використання функції split. Якби у VBScript не було цієї функції, дію 3 довелося б, у свою чергу, розкласти на елементарні дії, що мають безпосередній відповідник у VBScript.</p>
+<p>Модуль écrire_tableau<em>(T)</em> можна описати так:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">début</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    construire chaîne <span style="font-style:italic">texte</span> &quot;valeur1,valeur2,....&quot; à partir du tableau <span style="font-style:italic">T</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    écrire <span style="font-style:italic">texte</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+</code></pre></div>
+
+<p>Модуль écrire_tableau<em>(T)</em> можна описати наступним чином (припускаємо, що індекси елементів T починаються з 0):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>début
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>      N&lt;-- indice dernier élément du tableau T
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>      pour IFIN variant de N à 1
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      faire
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>           //шукаємо індекс IMAX найбільшого елемента T
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>           // IFIN — індекс останнього елемента T
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>          chercher_max(T, IFIN, IMAX) 
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>           // обмінюємо найбільший елемент T з останнім елементом T
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>          échanger (T, IMAX, IFIN)
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>      finfaire
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>FIN
+</code></pre></div>
+<p>Тут алгоритм знову використовує не елементарні дії:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"> . <span style="font-style:italic">chercher_max(T, IFIN, IMAX)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> . <span style="font-style:italic">échanger(T, IMAX, IFIN)</span></span></span>
+</code></pre></div>
+
+<p><em>chercher_max(T, IFIN, IMAX)</em> повертає індекс IMAX найбільшого елемента масиву T, індекс останнього елемента якого дорівнює  IFIN.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011B000000CB24BEC5B9.png" width="142" height="102" style="display:inline-block; margin:4px;width:3.745cm;height:2.686cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B000000CB24BEC5B9.png" /></td></tr></table>
+
+<p><em>обміняти(T, IMAX, IFIN)</em> обмінює 2 елементи масиву T — ті, що мають індекси IMAX та IFIN.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B9000000C5DC6E1A6D.png" width="221" height="99" style="display:inline-block; margin:4px;width:5.835cm;height:2.607cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B9000000C5DC6E1A6D.png" /></td></tr></table>
+
+<p>Отже, необхідно описати нові неелементарні операції.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">модуль <i>chercher_max(A, IFIN, IMAX)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   début
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>        IMAX&lt;--0
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        pour i variant de 1 à IFIN
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        faire
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>           si T[i]&gt;T[IMAX] alors 
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>             début
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>                IMAX&lt;--i
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>             fin
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        finfaire
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    fin
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">модуль <i>обміну (T IMAX, IFIN)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>  début
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>       temp&lt;----T[IMAX]
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>       T[IMAX]&lt;---T[IFIN]
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>       T[IFIN]&lt;---temp
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  fin
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Початкова задача була повністю описана за допомогою елементарних операцій VBScript і тепер може бути переведена на цю мову. Слід зауважити, що елементарні дії можуть відрізнятися від однієї мови до іншої, а отже, аналіз задачі в певний момент повинен враховувати мову програмування, що використовується. Об’єкт, який існує в одній мові, може не існувати в іншій, що, відповідно, змінює використовуваний алгоритм. Так, якщо в мові є функція сортування, було б безглуздо не використовувати її в даному випадку.</p>
+<p>Принцип, що застосовується тут, називається  «низхідним аналізом». Якщо зобразити основу рішення, отримаємо таке:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003410000012DD84E7EB3.png" width="417" height="151" style="display:inline-block; margin:4px;width:11.021cm;height:3.983cm;" class="odt-zoomable" data-zoom-src="images/10000000000003410000012DD84E7EB3.png" /></td></tr></table>
+
+<p>Ми маємо деревоподібну структуру.</p>
+<p><span id="refheading1878932734444" name="refheading1878932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044818" name="toc535044818" class="odt-bookmark-anchor"></span></p>
+<h2 id="53-vbscript">5.3. <span style="color: #4f81bd">Функції та процедури VBScript</span></h2>
+<p>Після проведення модульного аналізу програміст може перекласти модулі свого алгоритму на VBScript у вигляді <em>fonctions</em> або <em>procédures</em>. <em>fonctions</em> та <em>procédures</em> приймають вхідні/вихідні параметри, але <em>fonction</em> повертає результат, який дозволяє використовувати її у виразах, тоді як <em>procédure</em> такого результату не повертає.</p>
+<p><span id="refheading1879132734444" name="refheading1879132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044819" name="toc535044819" class="odt-bookmark-anchor"></span></p>
+<h3 id="531-vbscript">5.3.1. <span style="color: #4f81bd">Оголошення функцій та процедур VBScript</span></h3>
+<p>Оголошення процедури VBScript має такий вигляд </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sub nomProcédure([Byref/Byval] param1, [Byref/Byval] param2, ...)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    instructions
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>end sub
+</code></pre></div>
+<p>а оголошення функції — таким </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nx">instructions</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nx">end</span><span class="w"> </span><span class="nx">sub</span>
+</code></pre></div>
+<p>Щоб повернути результат, функція повинна містити оператор присвоєння результату змінній, що має ім’я функції:</p>
+<p>ім&#x27;я_функції = результат</p>
+<p>Виконання функції або процедури припиняється двома способами:</p>
+<ol>
+  <li>при зустрічі з оператором закінчення функції (end function) або закінчення процедури (end sub)
+  </li>
+  <li>при зустрічі з оператором виходу з функції (exit function) або процедури (exit sub)
+  </li>
+</ol>
+
+<p>Щодо функції слід пам’ятати, що результат має бути присвоєно змінній, яка має ім’я функції, до того, як функція завершиться за допомогою end function або exit function.</p>
+<p><span id="refheading1879332734444" name="refheading1879332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044820" name="toc535044820" class="odt-bookmark-anchor"></span></p>
+<h3 id="532">5.3.2. <span style="color: #4f81bd">Способи передачі параметрів функції або процедури</span></h3>
+<p>У оголошенні вхідних та вихідних параметрів функції або процедури вказується спосіб (<strong>byRef, byVal</strong>) передачі параметра від програми-викликувача до програми, що викликається:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">sub</span><span class="w"> </span><span class="nx">nomProcédure</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+</code></pre></div>
+<p>Якщо режим передачі <em>byRef</em> або <em>byVal</em> не вказано, використовується режим <em>byRef</em>.</p>
+<p><u><strong>Фактичні параметри, формальні параметри</strong></u></p>
+<p>Нехай функція VBScript визначається таким чином:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">paramForm1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">paramForm2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">...</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nx">end</span><span class="w"> </span><span class="kd">function</span>
+</code></pre></div>
+<p>Параметри <em>parmamFormi,</em> що використовуються у визначенні функції або процедури, називаються <strong>формальними параметрами</strong>. Попередню функцію можна викликати з головної програми або іншого модуля за допомогою такої інструкції:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>résultat=nomFonction(paramEff1, paramEff2, ...)
+</code></pre></div>
+<p>Параметри <em>parmamEffi,</em> що використовуються під час виклику функції або процедури, називаються <strong>фактичними параметрами</strong>. Коли починається виконання функції <em>nomFonction</em>, формальні параметри отримують значення відповідних фактичних параметрів. Ключові слова <em>byRef</em> та <em>byVal</em> визначають режим передачі цих значень.</p>
+<p><u><strong>Режим передачі за значенням (byVal)</strong></u></p>
+<p>Коли формальний параметр вказує цей режим передачі, формальний параметр і фактичний параметр є двома різними змінними. Значення фактичного параметра копіюється у формальний параметр перед виконанням функції або процедури. Якщо функція або процедура змінює значення формального параметра під час виконання, це жодним чином не впливає на значення відповідного фактичного параметра. Цей режим передачі добре підходить для вхідних параметрів функції або процедури.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003AE0000015201B9BF3A.png" width="471" height="169" style="display:inline-block; margin:4px;width:12.462cm;height:4.471cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AE0000015201B9BF3A.png" /></td></tr></table>
+
+<p><u><strong>Спосіб передачі за посиланням (byRef)</strong></u></p>
+<p>Цей режим передачі є режимом за замовчуванням, якщо не вказано жодного режиму передачі параметра. Коли формальний параметр визначає цей режим передачі, формальний параметр і відповідний фактичний параметр <strong>є однією й тією самою змінною</strong>. Отже, якщо функція змінює формальний параметр, фактичний параметр також змінюється. Цей режим передачі добре підходить:</p>
+<ul>
+  <li>для вихідних параметрів, оскільки їхні значення мають передаватися програмі, що викликає
+  </li>
+  <li>для вхідних параметрів, копіювання яких є трудомістким, наприклад масивів
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003BF0000013E151932EA.png" width="480" height="159" style="display:inline-block; margin:4px;width:12.688cm;height:4.207cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BF0000013E151932EA.png" /></td></tr></table>
+
+<p>Наступна програма демонструє приклади передачі параметрів:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Sub</span><span style="color:#000000"> proc1(byval i, </span><span style="color:#00007f">ByRef</span><span style="color:#000000"> j, k)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; i передається за значенням (byval) — фактичний і формальний параметри в цьому випадку відрізняються</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; j передається за значенням (byref) — фактичний і формальний параметри в цьому випадку збігаються</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; режим передачі k не вказано. За замовчуванням — за посиланням</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">i=i+1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  j=j+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">k=k+1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans proc1&quot;,i,j,k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Sub</span><span style="color:#000000"> affiche(byval msg, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> i, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> j, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> k)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; виводить значення i, j та k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">wscript.echo msg &amp; &quot; i=&quot; &amp; i &amp; &quot; j=&quot; &amp; j &amp; &quot; k=&quot; &amp; k</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Sub</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- виклики функцій і процедур</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ініціалізація i та j</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">i=4:j=5 : k=6</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; перевірка</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans programme principal, avant l&#x27;appel à proc1 :&quot;,i,j,k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; виклик процедури proc1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">proc1 i,j,k</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; перевірка</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans programme principal, après l&#x27;appel à proc1 :&quot;,i,j,k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; кінець</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.quit 0</span></span>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b><span style="color: #00007f">Результати</span></b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dans programme principal, avant l&#39;appel à proc1 : i=4 j=5 k=6
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>dans proc1 i=5 j=6 k=7
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dans programme principal, après l&#39;appel à proc1 : i=4 j=6 k=7
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі</strong></p>
+<ul>
+  <li>У скрипті VBScript немає окремого місця для функцій і процедур. Вони можуть бути розміщені в будь-якому місці вихідного коду. Зазвичай їх групують або на початку, або в кінці, і роблять так, щоб основна програма утворювала суцільний блок.
+  </li>
+</ul>
+
+<p><span id="refheading1879532734444" name="refheading1879532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044821" name="toc535044821" class="odt-bookmark-anchor"></span></p>
+<h3 id="533">5.3.3. <span style="color: #4f81bd">Синтаксис виклику функцій і процедур</span></h3>
+<p>Нехай процедура p приймає формальні параметри pf1, pf2, ...</p>
+<ul>
+  <li>виклик процедури p здійснюється у формі
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>p pe1, pe2, ...
+</code></pre></div>
+<p>без дужок навколо параметрів</p>
+<ul>
+  <li>якщо процедура p не приймає жодних параметрів, можна однаково використовувати виклик p або p() та оголошення <i>sub p </i>або sub <i>p()</i>
+  </li>
+</ul>
+
+<p>Нехай функція f приймає формальні параметри pf1, pf2, ...</p>
+<ul>
+  <li>виклик функції f здійснюється у формі
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>résultat=f(pe1, pe2, ...)
+</code></pre></div>
+<p>Дужки навколо параметрів є обов’язковими. Якщо функція f не приймає жодних параметрів, можна однаково використовувати виклик <em>f</em> або <em>f()</em> та оголошення <em>function f</em> або <em>function f()</em>.</p>
+<ul>
+  <li>Результат функції f може ігноруватися програмою, що її викликає. У такому разі функція f розглядається як процедура і підпорядковується правилам виклику процедур. Тоді для виклику функції f пишуть f pe1, pe2, ... (без дужок).
+  </li>
+</ul>
+
+<p>Якщо функція або процедура є методом об’єкта, то, здається, правила дещо відрізняються і не є однорідними.</p>
+<ul>
+  <li>Так, можна написати <span style="color: #000000">MyFile.WriteLine «Це тест.» або MyFile.WriteLine(«Це тест.») </span>
+  </li>
+  <li>але якщо можна написати wscript.echo 4, то не можна написати wscript.echo(4).
+  </li>
+</ul>
+
+<p>Будемо дотримуватися таких правил:</p>
+<ul>
+  <li>не ставити дужки навколо параметрів процедури або функції, що використовується як процедура
+  </li>
+  <li>дужки навколо параметрів функції
+  </li>
+</ul>
+
+<p><span id="refheading1879732734444" name="refheading1879732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044822" name="toc535044822" class="odt-bookmark-anchor"></span></p>
+<h3 id="534">5.3.4. <span style="color: #4f81bd">Деякі приклади функцій</span></h3>
+<p>Нижче наведено кілька прикладів визначення та використання функцій:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> plusgrandque(byval i, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> j)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; повертає логічне значення «true», якщо i&gt;j, інакше — «false»</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; перевірка даних</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">If</span><span style="color:#000000"> isnumeric(i) </span><span style="color:#00007f">And</span><span style="color:#000000"> isnumeric(j) </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">If</span><span style="color:#000000"> i&gt;j </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#000000">plusgrandque=true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      plusgrandque=false</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;Arguments (&quot; &amp; i &amp; &quot;,&quot; &amp; j &amp; &quot;) erronés&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    plusgrandque=false</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Exit</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> rendUnTableau(byval n)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; повертає масив із n елементів</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  tableau=array()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; перевірка правильності параметра n</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">If</span><span style="color:#000000"> isnumeric(n) </span><span style="color:#00007f">And</span><span style="color:#000000"> n&gt;=1 </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">ReDim</span><span style="color:#000000"> </span><span style="color:#00007f">Preserve</span><span style="color:#000000"> tableau(n)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">For</span><span style="color:#000000"> i= 0 </span><span style="color:#00007f">To</span><span style="color:#000000"> n-1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      tableau(i)=i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">Next</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;Argument [&quot; &amp; n &amp; &quot;] erroné&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; повертає результат</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  rendUnTableau=tableau</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> argumentsVariables(byref arguments)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; аргументи — це масив чисел, суму яких повертаємо</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">somme=0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(arguments)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">somme=somme+arguments(i)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  argumentsVariables=somme</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; дві функції без аргументів, оголошені двома різними способами</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Function</span><span style="color:#000000"> sansParametres1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sansParametres=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Function</span><span style="color:#000000"> sansParametres2()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    sansParametres=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- виклики функцій і процедур</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; виклики функції «більше за»</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(10,6)=&quot; &amp; plusgrandque(10,6)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,10)=&quot; &amp; plusgrandque(6,10)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,6)=&quot; &amp; plusgrandque(6,6)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,&#x27;a&#x27;)=&quot; &amp; plusgrandque(6,&quot;a&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; виклики функції rendUnTableau</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">monTableau=rendUnTableau(10)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(monTableau)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo monTableau(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  monTableau=rendUnTableau(-6)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(monTableau)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo monTableau(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; виклики функції argumentsVariables</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;somme=&quot; &amp; argumentsVariables(array(-1,2,7,8))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;somme=&quot; &amp; argumentsVariables(array(-1,10,12))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; виклики функцій без параметрів</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres1()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  sansParametres1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  sansParametres1()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres2()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  sansParametres2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  sansParametres2()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; кінець</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.quit 0</span></span>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>plusgrandque(10,6)=Vrai
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>plusgrandque(6,10)=Faux
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>plusgrandque(6,6)=Faux
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Arguments (6,a) erronés
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>plusgrandque(6,&#39;a&#39;)=Faux
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>0
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>1
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>2
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>3
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>4
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>5
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>6
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>7
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>8
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>9
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>Argument [-6] erroné
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>somme=16
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>somme=21
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>somme=10
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі</strong></p>
+<ul>
+  <li>Функція <i>rendUnTableau </i>демонструє, що функція може повертати не один, а кілька результатів. Для цього достатньо розмістити їх у масиві-варіанті та повернути цей варіант як результат.
+  </li>
+  <li>І навпаки, функція <i>argumentsVariables </i>демонструє, що можна написати функцію, яка приймає змінну кількість аргументів. Для цього також достатньо помістити їх у масив-варіант і зробити цей варіант параметром функції.
+  </li>
+</ul>
+
+<p><span id="refheading1879932734444" name="refheading1879932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044823" name="toc535044823" class="odt-bookmark-anchor"></span></p>
+<h3 id="535">5.3.5. <span style="color: #4f81bd">Вихідний параметр або результат функції</span></h3>
+<p>Припустимо, що аналіз програми показав необхідність модуля M із вхідними параметрами Ei та вихідними параметрами Sj. Нагадаємо, що вхідні параметри — це інформація, яку програма-викликач передає програмі-викликаній, а, навпаки, вихідні параметри — це інформація, яку програма-викликана передає програмі-викликачу. У VBScript існує кілька рішень для вихідних параметрів:</p>
+<ul>
+  <li>якщо є лише один вихідний параметр, його можна зробити результатом функції. У цьому випадку вже не існує вихідного параметра, а є лише результат функції.
+  </li>
+  <li>якщо є n вихідних параметрів, один із них може слугувати результатом функції, а інші n-1 залишаються вихідними параметрами. Можна також не використовувати функцію, а процедуру з n вихідними параметрами. Можна також використати функцію, яка поверне масив, у який будуть поміщені n значень, що мають бути повернуті програмі-викликувачу. Нагадаємо, що викликана програма повертає свої результати програмі-викликачу шляхом копіювання значень. У випадку вихідних параметрів, що передаються за посиланням, такого копіювання вдається уникнути. Отже, останній варіант забезпечує економію часу.
+  </li>
+</ul>
+
+<p><span id="refheading1880132734444" name="refheading1880132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044824" name="toc535044824" class="odt-bookmark-anchor"></span></p>
+<h2 id="54-vbscript">5.4. <span style="color: #4f81bd">Програма Vbscript для сортування значень</span></h2>
+<p>Ми розпочали обговорення модульного програмування з алгоритмічного аналізу сортування числових значень, введених з клавіатури. Ось переклад VBScript, який можна було б для цього використати:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1">&#39; головна програма</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">T</span><span class="w">        </span><span class="c1">&#39; le tableau de valeurs à trier</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1">&#39; зчитування значень</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">T</span><span class="o">=</span><span class="n">lire_tableau</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1">&#39; сортування значень</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">trier_tableau</span><span class="w"> </span><span class="n">T</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1">&#39; виведення відсортованих значень</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="n">ecrire_tableau</span><span class="w"> </span><span class="n">T</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1">&#39; кінець</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="c1">&#39; ---------- функції та процедури</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="c1">&#39; -------- lire_tableau</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">lire_tableau</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="w">    </span><span class="c1">&#39; запит значень</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">stdout</span><span class="p">.</span><span class="n">write</span><span class="w"> </span><span class="s2">&quot;Tapez les valeurs à trier sous la forme val1 val2  ... valn : &quot;</span>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="w">    </span><span class="c1">&#39; зчитуються</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">valeurs</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a><span class="w">    </span><span class="n">valeurs</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">stdin</span><span class="p">.</span><span class="n">readLine</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="w">    </span><span class="c1">&#39; вносимо їх у масив</span>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a><span class="w">    </span><span class="n">lire_tableau</span><span class="o">=</span><span class="nb">split</span><span class="p">(</span><span class="n">valeurs</span><span class="p">,</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a><span class="c1">&#39; -------- ecrire_tableau</span>
+<a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">ecrire_tableau</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a><span class="w">    </span><span class="c1">&#39; виводить вміст масиву T</span>
+<a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="nb">join</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
+<a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a>
+<a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a><span class="c1">&#39; -------- trier_tableau</span>
+<a id="__codelineno-15-38" name="__codelineno-15-38" href="#__codelineno-15-38"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">trier_tableau</span><span class="w"> </span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a><span class="w">    </span><span class="c1">&#39; сортує масив T у порядку зростання</span>
+<a id="__codelineno-15-40" name="__codelineno-15-40" href="#__codelineno-15-40"></a>
+<a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a><span class="w">    </span><span class="c1">&#39; шукаємо індекс imax масиву T[0..ifin]</span>
+<a id="__codelineno-15-42" name="__codelineno-15-42" href="#__codelineno-15-42"></a><span class="w">    </span><span class="c1">&#39; щоб поміняти T[imax] місцями з останнім елементом масиву T[0..ifin]</span>
+<a id="__codelineno-15-43" name="__codelineno-15-43" href="#__codelineno-15-43"></a><span class="w">    </span><span class="c1">&#39; потім повторюємо процедуру з масивом, що має на 1 елемент менше</span>
+<a id="__codelineno-15-44" name="__codelineno-15-44" href="#__codelineno-15-44"></a>
+<a id="__codelineno-15-45" name="__codelineno-15-45" href="#__codelineno-15-45"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">ifin</span><span class="p">,</span><span class="w"> </span><span class="nv">imax</span><span class="p">,</span><span class="w"> </span><span class="nv">temp</span>
+<a id="__codelineno-15-46" name="__codelineno-15-46" href="#__codelineno-15-46"></a><span class="w">    </span><span class="k">For</span><span class="w"> </span><span class="n">ifin</span><span class="o">=</span><span class="nb">ubound</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="n">To</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">Step</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<a id="__codelineno-15-47" name="__codelineno-15-47" href="#__codelineno-15-47"></a><span class="w">        </span><span class="c1">&#39; знаходимо індекс imax масиву T[0..ifin]</span>
+<a id="__codelineno-15-48" name="__codelineno-15-48" href="#__codelineno-15-48"></a><span class="w">        </span><span class="n">imax</span><span class="o">=</span><span class="n">chercher_max</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">ifin</span><span class="p">)</span>
+<a id="__codelineno-15-49" name="__codelineno-15-49" href="#__codelineno-15-49"></a><span class="w">        </span><span class="c1">&#39; обмінюємо max з останнім елементом масиву T[0..ifin]</span>
+<a id="__codelineno-15-50" name="__codelineno-15-50" href="#__codelineno-15-50"></a><span class="w">        </span><span class="n">temp</span><span class="o">=</span><span class="n">T</span><span class="p">(</span><span class="n">ifin</span><span class="p">):</span><span class="n">T</span><span class="p">(</span><span class="n">ifin</span><span class="p">)</span><span class="o">=</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">):</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">)</span><span class="o">=</span><span class="n">temp</span>
+<a id="__codelineno-15-51" name="__codelineno-15-51" href="#__codelineno-15-51"></a><span class="w">    </span><span class="k">Next</span>
+<a id="__codelineno-15-52" name="__codelineno-15-52" href="#__codelineno-15-52"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
+<a id="__codelineno-15-53" name="__codelineno-15-53" href="#__codelineno-15-53"></a>
+<a id="__codelineno-15-54" name="__codelineno-15-54" href="#__codelineno-15-54"></a><span class="c1">&#39; -------- chercher_max</span>
+<a id="__codelineno-15-55" name="__codelineno-15-55" href="#__codelineno-15-55"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">chercher_max</span><span class="p">(</span><span class="k">byRef</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">ifin</span><span class="p">)</span>
+<a id="__codelineno-15-56" name="__codelineno-15-56" href="#__codelineno-15-56"></a><span class="w">    </span><span class="c1">&#39; шукаємо індекс imax масиву T[0..ifin]</span>
+<a id="__codelineno-15-57" name="__codelineno-15-57" href="#__codelineno-15-57"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">imax</span>
+<a id="__codelineno-15-58" name="__codelineno-15-58" href="#__codelineno-15-58"></a><span class="w">    </span><span class="n">imax</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-15-59" name="__codelineno-15-59" href="#__codelineno-15-59"></a><span class="w">    </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="w"> </span><span class="n">To</span><span class="w"> </span><span class="n">ifin</span>
+<a id="__codelineno-15-60" name="__codelineno-15-60" href="#__codelineno-15-60"></a><span class="w">        </span><span class="k">If</span><span class="w"> </span><span class="nb">cdbl</span><span class="p">(</span><span class="n">T</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="o">&gt;</span><span class="nb">cdbl</span><span class="p">(</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">))</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">imax</span><span class="o">=</span><span class="n">i</span>
+<a id="__codelineno-15-61" name="__codelineno-15-61" href="#__codelineno-15-61"></a><span class="w">    </span><span class="k">Next</span>
+<a id="__codelineno-15-62" name="__codelineno-15-62" href="#__codelineno-15-62"></a>
+<a id="__codelineno-15-63" name="__codelineno-15-63" href="#__codelineno-15-63"></a><span class="w">    </span><span class="c1">&#39; Видаємо результат</span>
+<a id="__codelineno-15-64" name="__codelineno-15-64" href="#__codelineno-15-64"></a><span class="w">    </span><span class="n">chercher_max</span><span class="o">=</span><span class="n">imax</span><span class="w">    </span>
+<a id="__codelineno-15-65" name="__codelineno-15-65" href="#__codelineno-15-65"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Результати</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Tapez les valeurs à trier sous la forme val1 val2  ... valn : 10 9 8 7 6 1
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>1 6 7 8 9 10
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Коментарі:</p>
+<ul>
+  <li>модуль <i>échanger</i>, який було виявлено в початковому алгоритмі, тут не став предметом модуля на VBScript, оскільки його було визнано занадто простим, щоб виділяти для нього окремий модуль.
+  </li>
+</ul>
+
+<p><span id="refheading1880332734444" name="refheading1880332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044825" name="toc535044825" class="odt-bookmark-anchor"></span></p>
+<h2 id="55-impots">5.5. <span style="color: #4f81bd">Програма IMPOTS у модульній формі</span></h2>
+<p>Ми повертаємося до програми розрахунку податку, написаної цього разу у модульній формі</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Програма</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1">&#39; розрахунок податку платника податків</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">&#39; програму слід запускати з трьома параметрами: одружений, діти, заробітна плата</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1">&#39; одружений: символ O, якщо одружений, N, якщо неодружений</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1">&#39; діти: кількість дітей</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1">&#39; зарплата: річна зарплата без копійок</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1">&#39; обов’язкове оголошення змінних</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">erreur</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="c1">&#39; аргументи отримуються з перевіркою їхньої правильності</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">marie</span><span class="p">,</span><span class="w"> </span><span class="nv">enfants</span><span class="p">,</span><span class="w"> </span><span class="nv">salaire</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="n">erreur</span><span class="o">=</span><span class="n">getArguments</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">)</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="c1">&#39; помилка?</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="k">If</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="c1">&#39; отримуємо дані, необхідні для розрахунку податку</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">limites</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffR</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffN</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="n">getData</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="c1">&#39; виведення результату</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;impôt=&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">calculerImpot</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">,</span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span><span class="p">)</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="c1">&#39; програма завершується без помилок</span>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a><span class="c1">&#39; ------------ функції та процедури</span>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a><span class="c1">&#39; ----------- getArguments</span>
+<a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">getArguments</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">salaire</span><span class="p">)</span>
+<a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a><span class="w">    </span><span class="c1">&#39; повинен отримати три значення, передані як аргументи до головної програми</span>
+<a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a><span class="w">    </span><span class="c1">&#39; аргумент передається програмі без пробілів перед і після нього</span>
+<a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a><span class="w">    </span><span class="c1">&#39; для перевірки правильності даних будуть використовуватися регулярні вирази</span>
+<a id="__codelineno-17-34" name="__codelineno-17-34" href="#__codelineno-17-34"></a>
+<a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a><span class="w">    </span><span class="c1">&#39; повертає масив помилок із 2 значеннями</span>
+<a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a><span class="w">    </span><span class="c1">&#39; помилка(0): код помилки, 0, якщо помилки немає</span>
+<a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a><span class="w">    </span><span class="c1">&#39; помилка(1): повідомлення про помилку, якщо помилка є; інакше — порожній рядок</span>
+<a id="__codelineno-17-38" name="__codelineno-17-38" href="#__codelineno-17-38"></a>
+<a id="__codelineno-17-39" name="__codelineno-17-39" href="#__codelineno-17-39"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">syntaxe</span>
+<a id="__codelineno-17-40" name="__codelineno-17-40" href="#__codelineno-17-40"></a><span class="w">    </span><span class="n">syntaxe</span><span class="o">=</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-41" name="__codelineno-17-41" href="#__codelineno-17-41"></a><span class="w">    </span><span class="s2">&quot;Syntaxe : pg marié enfants salaire&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-42" name="__codelineno-17-42" href="#__codelineno-17-42"></a><span class="w">    </span><span class="s2">&quot;marié : caractère O si marié, N si non marié&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-43" name="__codelineno-17-43" href="#__codelineno-17-43"></a><span class="w">    </span><span class="s2">&quot;enfants : nombre d&#39;enfants (entier &gt;=0)&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-44" name="__codelineno-17-44" href="#__codelineno-17-44"></a><span class="w">    </span><span class="s2">&quot;salaire : salaire annuel sans les centimes (entier &gt;=0)&quot;</span>
+<a id="__codelineno-17-45" name="__codelineno-17-45" href="#__codelineno-17-45"></a>
+<a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a><span class="w">    </span><span class="c1">&#39; перевіряється наявність 3 аргументів</span>
+<a id="__codelineno-17-47" name="__codelineno-17-47" href="#__codelineno-17-47"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbArguments</span>
+<a id="__codelineno-17-48" name="__codelineno-17-48" href="#__codelineno-17-48"></a><span class="w">    </span><span class="n">nbArguments</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">.</span><span class="n">count</span>
+<a id="__codelineno-17-49" name="__codelineno-17-49" href="#__codelineno-17-49"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">nbArguments</span><span class="o">&lt;&gt;</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-17-50" name="__codelineno-17-50" href="#__codelineno-17-50"></a><span class="w">        </span><span class="c1">&#39; повідомлення про помилку</span>
+<a id="__codelineno-17-51" name="__codelineno-17-51" href="#__codelineno-17-51"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : nombre d&#39;arguments incorrect&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-52" name="__codelineno-17-52" href="#__codelineno-17-52"></a><span class="w">        </span><span class="c1">&#39; кінець</span>
+<a id="__codelineno-17-53" name="__codelineno-17-53" href="#__codelineno-17-53"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
+<a id="__codelineno-17-54" name="__codelineno-17-54" href="#__codelineno-17-54"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-55" name="__codelineno-17-55" href="#__codelineno-17-55"></a>
+<a id="__codelineno-17-56" name="__codelineno-17-56" href="#__codelineno-17-56"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">modele</span><span class="p">,</span><span class="w"> </span><span class="nv">correspondances</span>
+<a id="__codelineno-17-57" name="__codelineno-17-57" href="#__codelineno-17-57"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">modele</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="nb">regexp</span>
+<a id="__codelineno-17-58" name="__codelineno-17-58" href="#__codelineno-17-58"></a>
+<a id="__codelineno-17-59" name="__codelineno-17-59" href="#__codelineno-17-59"></a><span class="w">    </span><span class="c1">&#39; сімейний стан повинен міститися серед символів oOnN</span>
+<a id="__codelineno-17-60" name="__codelineno-17-60" href="#__codelineno-17-60"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^[oOnN]$&quot;</span>
+<a id="__codelineno-17-61" name="__codelineno-17-61" href="#__codelineno-17-61"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<a id="__codelineno-17-62" name="__codelineno-17-62" href="#__codelineno-17-62"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-17-63" name="__codelineno-17-63" href="#__codelineno-17-63"></a><span class="w">        </span><span class="c1">&#39; повідомлення про помилку</span>
+<a id="__codelineno-17-64" name="__codelineno-17-64" href="#__codelineno-17-64"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument marie incorrect&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-65" name="__codelineno-17-65" href="#__codelineno-17-65"></a><span class="w">        </span><span class="c1">&#39; вихід</span>
+<a id="__codelineno-17-66" name="__codelineno-17-66" href="#__codelineno-17-66"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
+<a id="__codelineno-17-67" name="__codelineno-17-67" href="#__codelineno-17-67"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-68" name="__codelineno-17-68" href="#__codelineno-17-68"></a><span class="w">    </span><span class="c1">&#39; отримано значення</span>
+<a id="__codelineno-17-69" name="__codelineno-17-69" href="#__codelineno-17-69"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="nb">lcase</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;o&quot;</span><span class="k">Then</span>
+<a id="__codelineno-17-70" name="__codelineno-17-70" href="#__codelineno-17-70"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span>
+<a id="__codelineno-17-71" name="__codelineno-17-71" href="#__codelineno-17-71"></a><span class="w">    </span><span class="k">Else</span>
+<a id="__codelineno-17-72" name="__codelineno-17-72" href="#__codelineno-17-72"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">false</span>
+<a id="__codelineno-17-73" name="__codelineno-17-73" href="#__codelineno-17-73"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-74" name="__codelineno-17-74" href="#__codelineno-17-74"></a>
+<a id="__codelineno-17-75" name="__codelineno-17-75" href="#__codelineno-17-75"></a><span class="w">    </span><span class="c1">&#39; «діти» має бути цілим числом &gt;=0</span>
+<a id="__codelineno-17-76" name="__codelineno-17-76" href="#__codelineno-17-76"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,2}$&quot;</span>
+<a id="__codelineno-17-77" name="__codelineno-17-77" href="#__codelineno-17-77"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-17-78" name="__codelineno-17-78" href="#__codelineno-17-78"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-17-79" name="__codelineno-17-79" href="#__codelineno-17-79"></a><span class="w">        </span><span class="c1">&#39; помилка</span>
+<a id="__codelineno-17-80" name="__codelineno-17-80" href="#__codelineno-17-80"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument enfants incorrect&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-81" name="__codelineno-17-81" href="#__codelineno-17-81"></a><span class="w">        </span><span class="c1">&#39; вихід</span>
+<a id="__codelineno-17-82" name="__codelineno-17-82" href="#__codelineno-17-82"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
+<a id="__codelineno-17-83" name="__codelineno-17-83" href="#__codelineno-17-83"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-84" name="__codelineno-17-84" href="#__codelineno-17-84"></a><span class="w">    </span><span class="c1">&#39; отримуємо значення</span>
+<a id="__codelineno-17-85" name="__codelineno-17-85" href="#__codelineno-17-85"></a><span class="w">    </span><span class="n">enfants</span><span class="o">=</span><span class="nb">cint</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-17-86" name="__codelineno-17-86" href="#__codelineno-17-86"></a>
+<a id="__codelineno-17-87" name="__codelineno-17-87" href="#__codelineno-17-87"></a><span class="w">    </span><span class="c1">&#39; зарплата має бути цілим числом &gt;=0</span>
+<a id="__codelineno-17-88" name="__codelineno-17-88" href="#__codelineno-17-88"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,9}$&quot;</span>
+<a id="__codelineno-17-89" name="__codelineno-17-89" href="#__codelineno-17-89"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-17-90" name="__codelineno-17-90" href="#__codelineno-17-90"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-17-91" name="__codelineno-17-91" href="#__codelineno-17-91"></a><span class="w">        </span><span class="c1">&#39; помилка</span>
+<a id="__codelineno-17-92" name="__codelineno-17-92" href="#__codelineno-17-92"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument salaire incorrect&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-93" name="__codelineno-17-93" href="#__codelineno-17-93"></a><span class="w">        </span><span class="c1">&#39; виходимо</span>
+<a id="__codelineno-17-94" name="__codelineno-17-94" href="#__codelineno-17-94"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
+<a id="__codelineno-17-95" name="__codelineno-17-95" href="#__codelineno-17-95"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-96" name="__codelineno-17-96" href="#__codelineno-17-96"></a><span class="w">    </span><span class="c1">&#39; отримано значення</span>
+<a id="__codelineno-17-97" name="__codelineno-17-97" href="#__codelineno-17-97"></a><span class="w">    </span><span class="n">salaire</span><span class="o">=</span><span class="nb">clng</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-17-98" name="__codelineno-17-98" href="#__codelineno-17-98"></a>
+<a id="__codelineno-17-99" name="__codelineno-17-99" href="#__codelineno-17-99"></a><span class="w">    </span><span class="c1">&#39; завершено без помилок</span>
+<a id="__codelineno-17-100" name="__codelineno-17-100" href="#__codelineno-17-100"></a><span class="w">    </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-101" name="__codelineno-17-101" href="#__codelineno-17-101"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
+<a id="__codelineno-17-102" name="__codelineno-17-102" href="#__codelineno-17-102"></a>
+<a id="__codelineno-17-103" name="__codelineno-17-103" href="#__codelineno-17-103"></a><span class="c1">&#39; ----------- getData</span>
+<a id="__codelineno-17-104" name="__codelineno-17-104" href="#__codelineno-17-104"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span><span class="w">  </span>
+<a id="__codelineno-17-105" name="__codelineno-17-105" href="#__codelineno-17-105"></a><span class="w">    </span><span class="c1">&#39; визначаємо дані, необхідні для розрахунку податку, у 3 таблицях</span>
+<a id="__codelineno-17-106" name="__codelineno-17-106" href="#__codelineno-17-106"></a><span class="w">    </span><span class="n">limites</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">12620</span><span class="p">,</span><span class="mi">13190</span><span class="p">,</span><span class="mi">15640</span><span class="p">,</span><span class="mi">24740</span><span class="p">,</span><span class="mi">31810</span><span class="p">,</span><span class="mi">39970</span><span class="p">,</span><span class="mi">48360</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-107" name="__codelineno-17-107" href="#__codelineno-17-107"></a><span class="w">    </span><span class="mi">55790</span><span class="p">,</span><span class="mi">92970</span><span class="p">,</span><span class="mi">127860</span><span class="p">,</span><span class="mi">151250</span><span class="p">,</span><span class="mi">172040</span><span class="p">,</span><span class="mi">195000</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-17-108" name="__codelineno-17-108" href="#__codelineno-17-108"></a><span class="w">    </span><span class="n">coeffr</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.35</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-109" name="__codelineno-17-109" href="#__codelineno-17-109"></a><span class="w">    </span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.55</span><span class="p">,</span><span class="mf">0.6</span><span class="p">,</span><span class="mf">0.65</span><span class="p">)</span>
+<a id="__codelineno-17-110" name="__codelineno-17-110" href="#__codelineno-17-110"></a><span class="w">    </span><span class="n">coeffn</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">631</span><span class="p">,</span><span class="mf">1290.5</span><span class="p">,</span><span class="mf">2072.5</span><span class="p">,</span><span class="mf">3309.5</span><span class="p">,</span><span class="mi">4900</span><span class="p">,</span><span class="mf">6898.5</span><span class="p">,</span><span class="mf">9316.5</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-17-111" name="__codelineno-17-111" href="#__codelineno-17-111"></a><span class="w">    </span><span class="mi">12106</span><span class="p">,</span><span class="mf">16754.5</span><span class="p">,</span><span class="mf">23147.5</span><span class="p">,</span><span class="mi">30710</span><span class="p">,</span><span class="mi">39312</span><span class="p">,</span><span class="mi">49062</span><span class="p">)</span>
+<a id="__codelineno-17-112" name="__codelineno-17-112" href="#__codelineno-17-112"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
+<a id="__codelineno-17-113" name="__codelineno-17-113" href="#__codelineno-17-113"></a>
+<a id="__codelineno-17-114" name="__codelineno-17-114" href="#__codelineno-17-114"></a><span class="c1">&#39; ----------- calculerImpot</span>
+<a id="__codelineno-17-115" name="__codelineno-17-115" href="#__codelineno-17-115"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">calculerImpot</span><span class="p">(</span><span class="k">byval</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">salaire</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span>
+<a id="__codelineno-17-116" name="__codelineno-17-116" href="#__codelineno-17-116"></a>
+<a id="__codelineno-17-117" name="__codelineno-17-117" href="#__codelineno-17-117"></a><span class="w">    </span><span class="c1">&#39; розраховується кількість часток</span>
+<a id="__codelineno-17-118" name="__codelineno-17-118" href="#__codelineno-17-118"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbParts</span>
+<a id="__codelineno-17-119" name="__codelineno-17-119" href="#__codelineno-17-119"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-17-120" name="__codelineno-17-120" href="#__codelineno-17-120"></a><span class="w">        </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+<a id="__codelineno-17-121" name="__codelineno-17-121" href="#__codelineno-17-121"></a><span class="w">    </span><span class="k">Else</span>
+<a id="__codelineno-17-122" name="__codelineno-17-122" href="#__codelineno-17-122"></a><span class="w">        </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-17-123" name="__codelineno-17-123" href="#__codelineno-17-123"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-17-124" name="__codelineno-17-124" href="#__codelineno-17-124"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">enfants</span><span class="o">&gt;=</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">nbParts</span><span class="o">=</span><span class="n">nbParts</span><span class="o">+</span><span class="mf">0.5</span>
+<a id="__codelineno-17-125" name="__codelineno-17-125" href="#__codelineno-17-125"></a>
+<a id="__codelineno-17-126" name="__codelineno-17-126" href="#__codelineno-17-126"></a><span class="w">    </span><span class="c1">&#39; розраховується сімейний коефіцієнт та оподатковуваний дохід</span>
+<a id="__codelineno-17-127" name="__codelineno-17-127" href="#__codelineno-17-127"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">revenu</span><span class="p">,</span><span class="w"> </span><span class="nv">qf</span>
+<a id="__codelineno-17-128" name="__codelineno-17-128" href="#__codelineno-17-128"></a><span class="w">    </span><span class="n">revenu</span><span class="o">=</span><span class="mf">0.72</span><span class="o">*</span><span class="n">salaire</span>
+<a id="__codelineno-17-129" name="__codelineno-17-129" href="#__codelineno-17-129"></a><span class="w">    </span><span class="n">qf</span><span class="o">=</span><span class="n">revenu</span><span class="o">/</span><span class="n">nbParts</span>
+<a id="__codelineno-17-130" name="__codelineno-17-130" href="#__codelineno-17-130"></a>
+<a id="__codelineno-17-131" name="__codelineno-17-131" href="#__codelineno-17-131"></a><span class="w">    </span><span class="c1">&#39; розраховується податок</span>
+<a id="__codelineno-17-132" name="__codelineno-17-132" href="#__codelineno-17-132"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">impot</span>
+<a id="__codelineno-17-133" name="__codelineno-17-133" href="#__codelineno-17-133"></a><span class="w">    </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-17-134" name="__codelineno-17-134" href="#__codelineno-17-134"></a><span class="w">    </span><span class="k">Do</span><span class="w"> </span><span class="k">While</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="nb">ubound</span><span class="p">(</span><span class="n">limites</span><span class="p">)</span><span class="w"> </span><span class="ow">And</span><span class="w"> </span><span class="n">qf</span><span class="o">&gt;</span><span class="n">limites</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-17-135" name="__codelineno-17-135" href="#__codelineno-17-135"></a><span class="w">        </span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-17-136" name="__codelineno-17-136" href="#__codelineno-17-136"></a><span class="w">    </span><span class="k">Loop</span>
+<a id="__codelineno-17-137" name="__codelineno-17-137" href="#__codelineno-17-137"></a><span class="w">    </span><span class="n">calculerImpot</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">revenu</span><span class="o">*</span><span class="n">coeffr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">-</span><span class="n">nbParts</span><span class="o">*</span><span class="n">coeffn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<a id="__codelineno-17-138" name="__codelineno-17-138" href="#__codelineno-17-138"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Коментарі</strong></p>
+<ul>
+  <li>функція <b>getArguments </b>дозволяє отримати інформацію (дружина, діти, заробітна плата) про платника податків. Тут ці дані передаються як аргументи до програми VBScript. Якщо це зміниться, наприклад, якщо ці аргументи будуть надходити з графічного інтерфейсу, то переписати потрібно буде лише процедуру <i>getArguments</i>, а не інші.
+  </li>
+  <li>Функція <i>getArguments </i>може виявляти помилки в аргументах. У такому випадку можна було б вирішити зупинити виконання програми у функції getArguments за допомогою інструкції <i>wscript.quit</i>. Цього ніколи не слід робити у функції чи процедурі. Якщо функція або процедура виявляє помилку, вона повинна якимось чином повідомити про це програму, що її викликає. Саме вона, а не процедура, має прийняти рішення про те, чи зупиняти виконання. У нашому прикладі програма, що викликає, може вирішити попросити користувача повторно ввести помилкові дані з клавіатури, замість того щоб зупиняти виконання.
+  </li>
+  <li>Тут функція <i>getArguments </i>повертає масив, перший елемент якого є кодом помилки (0, якщо помилки немає), а другий — повідомленням про помилку, якщо помилка сталася. Перевіривши отриманий результат, програма-викликач може визначити, чи сталася помилка.
+  </li>
+  <li>Процедура <b>getData </b>дозволяє отримати дані, необхідні для розрахунку податку. Тут вони безпосередньо визначені в процедурі getData. Якщо ці дані мають надходити з іншого джерела, наприклад, із файлу або бази даних, то переписати слід лише процедуру getData, а інші — ні.
+  </li>
+  <li>Функція <b>calculerImpot </b>дозволяє розрахувати податок після отримання всіх даних, незалежно від способу їх отримання.
+  </li>
+  <li>Отже, слід зазначити, що модульний підхід до програмування дозволяє (повторно) використовувати певні модулі в різних контекстах. Ця концепція протягом останніх двадцяти років активно розвивалася в рамках об’єктно-орієнтованого програмування.
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Цей навчальний курс, написаний <strong>Сержем Тахе</strong>, надається громадськості на умовах
+        <em>Creative Commons «Вказання авторства — Без комерційного використання —
+        Поширення на тих самих умовах 3.0 без змін</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

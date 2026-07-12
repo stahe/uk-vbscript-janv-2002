@@ -1,0 +1,886 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Вступ до мови програмування VBScript на прикладах">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/uk-vbscript-janv-2002/konteksti-vikonannia-vbscript.html">
+      
+      
+        <link rel="prev" href="vstup.html">
+      
+      
+        <link rel="next" href="osnovi-programuvannia-vbscript.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. Контексти виконання VBSCRIPT - Вступ до мови програмування VBScript на прикладах</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Вступ до мови програмування VBScript на прикладах";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-vbscript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-header__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Вступ до мови програмування VBScript на прикладах
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Контексти виконання VBSCRIPT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в темний режим"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перейти в темний режим" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Перейти в світлий режим"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перейти в світлий режим" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Вступ до мови програмування VBScript на прикладах" class="md-nav__button md-logo" aria-label="Вступ до мови програмування VBScript на прикладах" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Вступ до мови програмування VBScript на прикладах
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/uk-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ласкаво просимо
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vstup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Вступ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Контексти виконання VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="konteksti-vikonannia-vbscript.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Контексти виконання VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Контейнер WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Формат скрипта WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-wscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Об’єкт WSCRIPT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-internet-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Контейнер Internet Explorer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Довідка до WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="osnovi-programuvannia-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Основи програмування VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="obrobka-pomilok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Обробка помилок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funktsiyi-ta-protseduri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Функції та процедури
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tekstovi-faili.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Текстові файли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc523634254" name="toc523634254" class="odt-bookmark-anchor"></span>
+<span id="toc535044778" name="toc535044778" class="odt-bookmark-anchor"></span>
+<span id="refheading1870932734444" name="refheading1870932734444" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-vbscript">2. <span style="color: #365f91">Контексти виконання VBSCRIPT</span></h1>
+<p><span id="refheading1871132734444" name="refheading1871132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044779" name="toc535044779" class="odt-bookmark-anchor"></span></p>
+<h2 id="21-introduction">2.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>Програма <em>vbscript</em> не виконується безпосередньо в Windows, а в контейнері, який надає їй контекст виконання та певну кількість власних об’єктів. Крім того, програма VBScript може використовувати об’єкти, надані їй системою Windows, які називаються об’єктами ActiveX.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000073E00000323F1B79BD8.png" width="605" height="262" style="display:inline-block; margin:4px;width:16.002cm;height:6.93cm;" class="odt-zoomable" data-zoom-src="images/100000000000073E00000323F1B79BD8.png" /></td></tr></table>
+
+<p>У цьому документі ми використовуватимемо два контейнери: <em>Windows Scripting Host</em>, який зазвичай називають WSH, та браузер <em>Internet Explorer,</em> який надалі іноді називатимемо IE. Існує ще багато інших. Так, програми MS-Office є контейнерами для похідного від VB об’єкта, який називається VBA (Visual Basic for Applications). Крім того, існує безліч програм для Windows, які дають змогу користувачам вийти за межі цієї системи, дозволяючи їм розробляти програми, що виконуються всередині програми та використовують її власні об’єкти.</p>
+<p>Контейнер, у якому виконується програма VBScript, відіграє ключову роль:</p>
+<ul>
+<li>Об’єкти, які контейнер надає програмі VBScript, відрізняються залежно від конкретного контейнера. Так, WSH надає програмі VBS об’єкт під назвою <em>WScript,</em> який забезпечує доступ, наприклад, до спільних ресурсів та мережевих принтерів хост-комп’ютера. А IE надає програмі VBS об’єкт із назвою <em>document</em>, який представляє весь документ HTML, що відображається. Програма VBS зможе тоді оперувати цим документом. Excel, у свою чергу, надає програмі VBA об’єкти, що представляють книги, аркуші книг, діаграми тощо… фактично всі об’єкти, з якими працює Excel.</li>
+<li>Хоча об’єкти контейнера надають програмі VBScript усі її можливості, іноді вони можуть обмежувати певні її сфери. Так, програма VBScript, що виконується в браузері IE, не може отримати доступ до диска хост-машини з міркувань безпеки.</li>
+</ul>
+<p>Отже, коли йдеться про програмування на VBScript, необхідно вказати, у якому контейнері виконується програма.</p>
+<p>У Windows VBScript — не єдина мова, яку можна використовувати в контейнерах WSH або IE. Наприклад, можна використовувати JScript (=JavaScript), PerlScript (=Perl), Python тощо. Багато з цих мов на перший погляд здаються кращими за VBScript. Однак останній має серйозні переваги:</p>
+<ul>
+<li>VB та його варіанти VBSCRIPT і VBA дуже поширені на комп’ютерах із Windows. Знання цієї мови видається необхідним.</li>
+<li>Потужність програми визначається не стільки мовою, якою вона написана, скільки об’єктами, які вона може використовувати. При цьому багато з цих об’єктів надаються контейнерами, а не самими мовами.</li>
+</ul>
+<p>Недоліком VBSCRIPT є те, що він не є переносимим на інші системи, окрім Windows, наприклад, на Unix. Натомість його конкуренти — JavaScript, Perl та Python — є переносимими. Якщо доводиться працювати на гетерогенних системах, використання однієї й тієї ж мови на різних системах може бути корисним або навіть необхідним.</p>
+<p><span id="refheading1871332734444" name="refheading1871332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044780" name="toc535044780" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-wsh">2.2. <span style="color: #4f81bd">Контейнер WSH</span></h2>
+<p>Контейнер WSH (Windows Scripting Host) дозволяє виконувати в середовищі Windows програми, написані на різних мовах: vbscript, javascript, perlscript, python тощо. Існує стандарт, якого слід дотримуватися, щоб мова могла використовуватися в WSH. Будь-яка мова, що відповідає цьому стандарту, може виконуватися в WSH. Можна припустити, що наведений вище перелік мов, які виконуються в WSH, може розширюватися. Контейнер надає програмам, які він виконує, об’єкти, що забезпечують їхню справжню потужність. Це сприяє згладжуванню відмінностей між мовами, оскільки тоді всі вони використовують один і той самий набір об’єктів. Вибір однієї мови на користь іншої може стати тоді просто питанням смаку, а не продуктивності.</p>
+<p>Виконання програми в WSH здійснюється за допомогою двох виконуваних файлів: <em>wscript.exe</em> та <em>cscript.exe</em>. <em>wscript.exe</em> зазвичай знаходиться в каталозі інсталяції Windows, який зазвичай називається <em>%windir%</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\ &gt;echo %windir%</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\WINDOWS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\&gt;dir c:\windows\wscript.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">WSCRIPT  EXE       123 280  19/09/01  11:54 wscript.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">L&#x27;exécutable <span style="font-style:italic">cscript.exe</span> se trouve lui sous <span style="font-style:italic">%windir%\command</span> :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\&gt;dir c:\windows\cscript.* /s</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Répertoire de C:\WINDOWS\COMMAND</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">CSCRIPT  EXE       102 450  26/06/01  17:49 cscript.exe</span></span>
+</code></pre></div>
+
+<p>Літера «w» у <em>wscript</em> означає <em>windows</em>, а літера «c» у <em>cscript</em> означає <em>console</em>. Скрипт можна запускати як за допомогою wscript, так і за допомогою cscript. Різниця полягає у способі відображення повідомлень на екрані:</p>
+<ul>
+<li>wscript відображає їх у вікні,</li>
+<li>cscript — на екрані</li>
+</ul>
+<p>Ось скрипт <em>coucou.vbs,</em> який виводить на екран <em>coucou</em>:</p>
+<p><img src="images/10000000000000AD00000019ADCAAFD4.png" width="173" height="25" style="width:4.577cm;height:0.661cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000AD00000019ADCAAFD4.png" /></p>
+<p>Відкриємо вікно DOS і послідовно запустимо його разом із <em>wscript</em> та <em>cscript</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DOS&gt;wscript coucou.vbs
+</code></pre></div>
+<p><img src="images/100000000000009C000000638302BD50.png" width="156" height="99" style="width:4.128cm;height:2.619cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000009C000000638302BD50.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DOS&gt;cscript coucou.vbs
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Microsoft (R) Windows Script Host Version 5.6
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Copyright (C) Microsoft Corporation 1996-2001. Tous droits réservés.
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>coucou
+</code></pre></div>
+<p>Вище чітко видно різницю між цими двома режимами. У цьому документі ми будемо використовувати майже виключно консольний режим <em>cscript</em>. Цей режим підходить для так званих «пакетних» програм, тобто програм, що не передбачають взаємодії з користувачем за допомогою клавіатури. У наведених вище результатах слід звернути увагу на два моменти:</p>
+<ol>
+<li>Ми припустили, що виконувані файли wscript.exe та cscript.exe обидва знаходяться в каталозі «PATH» на комп’ютері, що дозволяє запускати їх, просто ввівши їхні імена. Якби це не було так, тут довелося б написати:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DOS&gt;c:\windows\wscript coucou.vbs
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>DOS&gt;c:\windows\command\cscript coucou.vbs
+</code></pre></div>
+<ol>
+<li>Слід зазначити, що версія wsh, яка використовується в цьому прикладі та в подальшому тексті документа, — це версія 5.6.</li>
+</ol>
+<ol start="2">
+  <li>Файл-джерело скрипта має розширення <i>.vbs</i>. Це розширення позначає скрипт <i>vbscript</i>, тоді як скрипт <i>javascript </i>позначається розширенням <i>.js</i>.
+  </li>
+</ol>
+
+<p>Програма <em>cscript</em> має різні параметри запуску, які можна отримати, запустивши <em>cscript</em> без аргументів:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">DOS</span><span class="o">&gt;</span><span class="n">cscript</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">Microsoft</span><span class="w"> </span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="w"> </span><span class="n">Windows</span><span class="w"> </span><span class="n">Script</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="n">Version</span><span class="w"> </span><span class="mf">5.6</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="n">Copyright</span><span class="w"> </span><span class="p">(</span><span class="n">C</span><span class="p">)</span><span class="w"> </span><span class="n">Microsoft</span><span class="w"> </span><span class="n">Corporation</span><span class="w"> </span><span class="mi">1996</span><span class="o">-</span><span class="mf">2001.</span><span class="w"> </span><span class="n">Tous</span><span class="w"> </span><span class="n">droits</span><span class="w"> </span><span class="n">r</span><span class="err">éservés.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="n">Utilisation</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CScript</span><span class="w"> </span><span class="n">scriptname</span><span class="p">.</span><span class="n">extension</span><span class="w"> </span><span class="err">[option...] [arguments...]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="n">Options</span><span class="p">:</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="o">//</span><span class="n">B</span><span class="w">          </span><span class="err">пакетний режим: приховує підказки та повідомлення про помилки скриптів</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="o">//</span><span class="n">D</span><span class="w">          </span><span class="err">Увімкнути налагодження</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="o">//</span><span class="n">E</span><span class="p">:</span><span class="n">engine</span><span class="w">   </span><span class="err">Використовувати движок для виконання скрипту</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="o">//</span><span class="n">H</span><span class="p">:</span><span class="n">CScript</span><span class="w"> </span><span class="err">Замінити середовище виконання скриптів за замовчуванням на CScript.exe</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="o">//</span><span class="n">H</span><span class="p">:</span><span class="n">WScript</span><span class="w"> </span><span class="err">Замінити середовище виконання скриптів за замовчуванням на WScript.exe (за замовчуванням)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="o">//</span><span class="n">I</span><span class="w">          </span><span class="err">Інтерактивний режим (за замовчуванням, прот илежний опції //B)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="o">//</span><span class="err">Завдання:x   xxx Виконати завдання WSF</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="o">//</span><span class="n">Logo</span><span class="w">       </span><span class="err">Відобразити логотип (за замовчуванням)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="o">//</span><span class="n">Nologo</span><span class="w">     </span><span class="err">Заборонити відображення логотипу: під час виконання не відображається жоден банер</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="o">//</span><span class="n">S</span><span class="w">          </span><span class="err">Зберегти поточні параметри командного рядка для цього користувача</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="o">//</span><span class="n">T</span><span class="p">:</span><span class="n">nn</span><span class="w">       </span><span class="err">Тривалість виконання в секу ндах: Максимальний дозволений час виконання скрипта</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="o">//</span><span class="n">X</span><span class="w">          </span><span class="err">Виконати скрипт у відладчику</span>
+</code></pre></div></td></tr></table></div>
+<p>Аргумент <em>//nologo</em> приховує банер wsh:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>C:\&gt;cscript //nologo coucou.vbs
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>coucou
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading1871532734444" name="refheading1871532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044781" name="toc535044781" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-wsh">2.3. <span style="color: #4f81bd">Формат скрипта WSH</span></h2>
+<p>Ми щойно розглянули перший скрипт: <em>coucou.vbs</em></p>
+<p><img src="images/10000000000000AD00000019ADCAAFD4.png" width="173" height="25" style="width:4.577cm;height:0.661cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000AD00000019ADCAAFD4.png" /></p>
+<p>Ми зазначили, що розширення файлу <em>.vbs</em> вказує на скрипт <em>vbscript</em>. Це не є обов’язковим. Ми могли б розмістити скрипт у файлі з розширенням <em>.wsf</em> у такому, більш складному вигляді:</p>
+<p><img src="images/10000000000000EC000000445ACF69C7.png" width="236" height="68" style="width:6.244cm;height:1.799cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000445ACF69C7.png" /></p>
+<p>Виконання цього скрипта дає такий результат:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>C:\&gt;cscript //nologo coucou2.wsf
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>coucou
+</code></pre></div></td></tr></table></div>
+<p>Скрипт WSH може поєднувати різні мови:</p>
+<p><img src="images/1000000000000149000000C80D41B3C1.png" width="329" height="200" style="width:8.705cm;height:5.292cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000149000000C80D41B3C1.png" /></p>
+<p>Виконання цього скрипта дає такий результат:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>C:\&gt;cscript //nologo coucou3.wsf
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>coucou (vbscript)
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>coucou (javascript)
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>coucou (perlscript)
+</code></pre></div></td></tr></table></div>
+<p>Звернемо увагу на наступні моменти:</p>
+<ol>
+  <li>Контейнер WSH не пов&#x27;язаний з жодною мовою. Скрипт wsh може поєднувати мови в файлі з розширенням .wsf
+  </li>
+  <li>У такому разі скрипт обмежується тегами &lt;job id=&quot;...&quot;&gt; ... &lt;/job&gt;
+  </li>
+  <li>Усередині додатка (=job) мови, що використовуються в різних частинах коду, позначаються тегами &lt;script language=&quot;....&quot;&gt; .... &lt;/script&gt;
+  </li>
+  <li>Ця мова розмітки має назву: XML (eXtended Markup Language). XML не визначає жодних тегів, а лише правила розміщення тегів. Отже, тут слід зазначити, що мова розмітки, яка використовується у скрипті wsh, відповідає стандарту XML.
+  </li>
+</ol>
+
+<p>Надалі ми будемо використовувати виключно VBScript у файлах .vbs.</p>
+<p><span id="refheading1871732734444" name="refheading1871732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044782" name="toc535044782" class="odt-bookmark-anchor"></span></p>
+<h2 id="24-wscript">2.4. <span style="color: #4f81bd">Об’єкт WSCRIPT</span></h2>
+<p>Контейнер WSH надає скриптам, які він виконує, об’єкт під назвою <em>wscript</em>. Об’єкт має <strong>властивості</strong> та <strong>методи</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000252000000DFD101E0DF.png" width="297" height="112" style="display:inline-block; margin:4px;width:7.858cm;height:2.951cm;" class="odt-zoomable" data-zoom-src="images/1000000000000252000000DFD101E0DF.png" /></td></tr></table>
+
+<p>Об’єкт <em>Obj</em> має властивості <em>Pi,</em> які визначають його стан. Таким чином, об’єкт <em>thermomètre</em> може мати властивість <em>température</em>. Ця властивість є одним із аспектів стану термометра. Іншим аспектом може бути максимальна температура <em>Tmax,</em> яку він може витримати.</p>
+<p>Об’єкт <em>Obj</em> може мати методи <em>Mj,</em> які дозволяють зовнішнім агентам:</p>
+<ul>
+  <li>дізнатися про його стан
+  </li>
+  <li>змінити його стан
+  </li>
+</ul>
+
+<p>Отже, наш термометр, якщо він електронний, міг би мати метод <em>allumer,</em> який увімкне його, інший метод <em>éteindre</em>, який вимкне його, та ще один метод <em>afficher,</em> який відобразить рівноважну температуру, щойно вона буде досягнута. З точки зору програмування метод — це функція, яка може приймати аргументи та повертати результати.</p>
+<p>У VBScript властивості Pi об’єкта Obj позначаються як <em>Obj.Pi</em>, а методи Mj — як <em>Obj.Mj</em>. Об’єкт wscript з WSH є важливим об’єктом завдяки методам, які він надає скриптам. Так, його метод <em>echo</em> дозволяє вивести повідомлення. Синтаксис цього методу такий:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>wscript.echo arg1, arg2, ..., argn
+</code></pre></div>
+<p>Значення аргументів <em>argi</em> відображаються у вікні (при виконанні за допомогою wscript) або на екрані (при виконанні за допомогою cscript у DOS).</p>
+<p><span id="refheading1871932734444" name="refheading1871932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044783" name="toc535044783" class="odt-bookmark-anchor"></span></p>
+<h2 id="25-internet-explorer">2.5. <span style="color: #4f81bd">Контейнер Internet Explorer</span></h2>
+<p>Вище ми зазначали, що Internet Explorer може виступати контейнером для скрипту VBScript. Проілюструємо це на простому прикладі. Нижче наведено сторінку HTML (<strong>HyperText</strong> Markup Language) під назвою <em>coucou2.htm,</em> яка не містить скрипту VBScript.</p>
+<p>21</p>
+<p><img src="images/100000000000014400000074F8C78C12.png" width="324" height="116" style="width:8.573cm;height:3.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014400000074F8C78C12.png" /></p>
+<p>Її пряме завантаження в Internet Explorer (<em>Fichier/Ouvrir</em>) дає такі результати:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000038F00000188C838B150.png" width="456" height="196" style="display:inline-block; margin:4px;width:12.053cm;height:5.186cm;" class="odt-zoomable" data-zoom-src="images/100000000000038F00000188C838B150.png" /></td></tr></table>
+
+<p>Зміст файлу <em>coucou2.htm</em> показує, що HTML є мовою розмітки. Знати мову HTML означає знати ці теги. Їхнє основне призначення — вказувати браузеру, як відображати документ. HTML не повністю відповідає стандарту XML, але є близьким до нього.</p>
+<p>У <em>coucou2.htm</em> містяться дві інформації, позначені як 1 і 2. Ми також відобразили їх у відповідному виведенні. Саме тег <em>&lt;title&gt;...&lt;/title&gt;</em> забезпечив розміщення інформації 1 у рядку заголовка браузера, а тег <em>&lt;body&gt;..&lt;/body&gt;</em> — розміщення інформації 2 в основній області браузера.</p>
+<p>Ми не будемо детальніше зупинятися на вивченні мови HTML. Змінимо файл <em>coucou2.htm</em>, додавши до нього скрипт VBScript, і назвемо його тепер <em>coucou1.htm</em>:</p>
+<p><img src="images/1000000000000289000000920A3BF436.png" width="604" height="136" style="width:15.981cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000289000000920A3BF436.png" /></p>
+<p>Скрипт VBScript було розміщено в тезі <em>&lt;head&gt;...&lt;/head&gt;</em>. Його можна було б розмістити й деінде. Він виводить «coucou» під час початкового завантаження сторінки. У цьому випадку браузером має бути Internet Explorer, оскільки лише цей браузер за замовчуванням підтримує виконання скриптів VBScript. У результаті ми отримуємо таке відображення:</p>
+<p><img src="images/10000000000000C2000000765F603384.png" width="194" height="118" style="width:5.133cm;height:3.122cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C2000000765F603384.png" /></p>
+<p>після чого сторінка відображається у звичайному вигляді:</p>
+<p><img src="images/10000000000001B80000009CC27983F3.png" width="440" height="156" style="width:11.642cm;height:4.128cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B80000009CC27983F3.png" /></p>
+<p>Виконувався такий скрипт:</p>
+<p><img src="images/10000000000000D70000002DC732857C.png" width="215" height="45" style="width:5.689cm;height:1.191cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D70000002DC732857C.png" /></p>
+<p>У той час як контейнер WSH надавав скрипту об’єкт під назвою <em>wscript,</em> що дозволяв здійснювати відображення за допомогою його методу <em>echo</em>, то тут IE надає скрипту об’єкт <em>window,</em> що дозволяє здійснювати виведення за допомогою методу <em>alert</em>. Отже, щоб вивести «coucou», потрібно написати <em>wscript.echo «coucou»</em> у WSH та <em>window.alert «coucou»</em> у IE. Тут також можна продемонструвати, що насправді в контейнері IE можна використовувати кілька мов. Повернемося до прикладу, який вже наводився в WSH на сторінці <em>coucou3.htm</em>:</p>
+<p><img src="images/10000000000002A40000011AA4BEDFB1.png" width="604" height="252" style="width:15.981cm;height:6.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002A40000011AA4BEDFB1.png" /></p>
+<p>Під час завантаження цієї сторінки за допомогою IE спочатку відображаються три інформаційні вікна:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C200000077F09A77D4.png" width="194" height="119" style="display:inline-block; margin:4px;width:5.133cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C200000077F09A77D4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C100000076C652CBA1.png" width="193" height="118" style="display:inline-block; margin:4px;width:5.106cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C100000076C652CBA1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C100000075460B483D.png" width="193" height="117" style="display:inline-block; margin:4px;width:5.106cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C100000075460B483D.png" /></td></tr></table>
+
+<p>а потім — остаточну сторінку:</p>
+<p><img src="images/10000000000001F90000005B68D2F44C.png" width="505" height="91" style="width:13.361cm;height:2.408cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F90000005B68D2F44C.png" /></p>
+<p><span id="refheading1872132734444" name="refheading1872132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044784" name="toc535044784" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-wsh">2.6. <span style="color: #4f81bd">Довідка до WSH</span></h2>
+<p>WSH постачається з системою довідки, яка зазвичай знаходиться у папці «C:\Program Files\Microsoft Windows Script\ScriptDocs». Для версії 5.6 програми WSH файл довідки має назву «SCRIPT56.CHM». Щоб отримати доступ до довідки, достатньо двічі клацнути на цьому файлі. Може бути зручно створити ярлик на робочому столі.</p>
+<p>Після запуску з’явиться приблизно таке вікно:</p>
+<p><img src="images/10000000000000F1000000B609492925.png" width="241" height="182" style="width:6.376cm;height:4.815cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F1000000B609492925.png" /></p>
+<p>Тут міститься довідка щодо контейнера WSH, а також довідка щодо мов VBScript та JavaScript. Це незамінний інструмент як для початківців, так і для досвідчених програмістів. Існує кілька способів роботи з цією довідкою:</p>
+<ul>
+  <li>не знаєте, що саме шукаєте. Хочете просто ознайомитися з тим, що пропонується. У такому разі можна скористатися вкладкою <i>Sommaire, </i>показаною вище. Наприклад, можна переглянути, що пропонується для VBScript:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001DA0000020FBC4A7ED8.png" width="474" height="527" style="width:12.541cm;height:13.944cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DA0000020FBC4A7ED8.png" /></p>
+<p>У довідці до VBscript ви знайдете багато інформації, якої немає в цьому документі.</p>
+<ul>
+  <li>Ви можете шукати щось конкретне, наприклад, як використовувати функцію <i>msgbox </i>у VBscript. У цьому випадку скористайтеся вкладкою <i>Rechercher</i>:
+  </li>
+</ul>
+
+<p><img src="images/10000000000000EA00000156DCCA294C.png" width="234" height="342" style="width:6.191cm;height:9.049cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EA00000156DCCA294C.png" /></p>
+<p>Довідка відображає всі розділи, пов’язані з шуканим словом. Зазвичай перші запропоновані розділи є найрелевантнішими. Так і в цьому випадку: перший запропонований розділ є правильним. Достатньо двічі клацнути на ньому, щоб переглянути інформацію з цього розділу:</p>
+<p><img src="images/10000000000002FC000000C168A18C2C.png" width="604" height="153" style="width:15.981cm;height:4.048cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002FC000000C168A18C2C.png" /></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Цей навчальний курс, написаний <strong>Сержем Тахе</strong>, надається громадськості на умовах
+        <em>Creative Commons «Вказання авторства — Без комерційного використання —
+        Поширення на тих самих умовах 3.0 без змін</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
